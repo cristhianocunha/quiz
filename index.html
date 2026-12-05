@@ -1,0 +1,1649 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Quiz Ao Vivo — Tecnologias para Produtividade Acadêmica (ADS)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * {
+      font-family: 'Montserrat', 'Inter', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background: radial-gradient(circle at top left, #46178f 0%, #25076b 55%, #160442 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      color: #ffffff;
+    }
+
+    /* Formas geométricas flutuantes */
+    .bg-shape {
+      position: fixed;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 0;
+      animation: floatShape 20s infinite ease-in-out;
+    }
+
+    @keyframes floatShape {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-28px) rotate(18deg); }
+    }
+
+    /* Botões 3D estilo game show */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease, filter 0.15s ease;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(5px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35) !important;
+    }
+
+    .opt-red {
+      background-color: #e21b3c;
+      box-shadow: 0 7px 0 #9e1028;
+    }
+    .opt-red:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .opt-blue {
+      background-color: #1368ce;
+      box-shadow: 0 7px 0 #0c478f;
+    }
+    .opt-blue:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .opt-yellow {
+      background-color: #d89e00;
+      box-shadow: 0 7px 0 #966d00;
+    }
+    .opt-yellow:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .opt-green {
+      background-color: #26890c;
+      box-shadow: 0 7px 0 #185907;
+    }
+    .opt-green:hover:not(:disabled) { filter: brightness(1.06); }
+
+    .btn-start {
+      background: linear-gradient(180deg, #33cc33 0%, #26890c 100%);
+      box-shadow: 0 7px 0 #165206;
+    }
+    .btn-start:hover:not(:disabled) { filter: brightness(1.08); }
+
+    .btn-next {
+      background: linear-gradient(180deg, #ffffff 0%, #e5e7eb 100%);
+      color: #1f2937;
+      box-shadow: 0 6px 0 #9ca3af;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.9) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pulseUrgent {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.12); }
+    }
+    .timer-urgent {
+      animation: pulseUrgent 0.6s infinite ease-in-out;
+      background-color: #e21b3c !important;
+      border-color: #fecaca !important;
+    }
+
+    @keyframes correctBounce {
+      0%, 100% { transform: scale(1); }
+      40% { transform: scale(1.03); }
+    }
+    .answer-correct {
+      animation: correctBounce 0.5s ease;
+      outline: 6px solid #ffffff;
+      z-index: 10;
+    }
+    .answer-dimmed {
+      opacity: 0.32;
+      filter: grayscale(35%);
+    }
+
+    @keyframes riseUp {
+      from { transform: scaleY(0); }
+      to { transform: scaleY(1); }
+    }
+    .podium-pillar {
+      transform-origin: bottom;
+      animation: riseUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between relative">
+
+  <!-- Canvas de Confetes -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Formas geométricas decorativas no fundo -->
+  <svg class="bg-shape w-44 h-44 top-10 left-8" viewBox="0 0 100 100" fill="white">
+    <polygon points="50,10 90,85 10,85" />
+  </svg>
+  <svg class="bg-shape w-52 h-52 bottom-12 right-10" style="animation-delay: -5s;" viewBox="0 0 100 100" fill="white">
+    <rect x="20" y="20" width="60" height="60" transform="rotate(45 50 50)" />
+  </svg>
+  <svg class="bg-shape w-36 h-36 top-1/2 left-12" style="animation-delay: -9s;" viewBox="0 0 100 100" fill="white">
+    <circle cx="50" cy="50" r="40" />
+  </svg>
+  <svg class="bg-shape w-40 h-40 top-20 right-24" style="animation-delay: -13s;" viewBox="0 0 100 100" fill="white">
+    <rect x="15" y="15" width="70" height="70" rx="8" />
+  </svg>
+
+  <!-- BARRA SUPERIOR FIXA -->
+  <header class="relative z-20 w-full px-4 sm:px-8 py-3 flex items-center justify-between bg-black/30 backdrop-blur-md border-b border-white/10">
+    <div class="flex items-center gap-3">
+      <div class="bg-white text-[#46178f] font-black px-3 py-1.5 rounded-xl text-sm sm:text-base tracking-tight shadow">
+        ADS • LIVE
+      </div>
+      <div id="header-room-badge" class="hidden bg-yellow-400 text-[#25076b] font-black px-3 py-1 rounded-xl text-xs sm:text-sm tracking-wider">
+        PIN: <span id="header-pin-text">------</span>
+      </div>
+      <span id="conn-status" class="text-[11px] font-bold text-purple-200 hidden sm:inline">
+        🟢 Conectado
+      </span>
+    </div>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Botão de Som -->
+      <button id="btn-sound" onclick="window.toggleSound()" title="Ativar/Desativar Som"
+        class="bg-white/15 hover:bg-white/25 border border-white/20 p-2.5 rounded-xl transition flex items-center gap-1.5 text-xs font-bold">
+        <span id="sound-icon" class="text-base">🔊</span>
+        <span class="hidden md:inline" id="sound-label">Som</span>
+      </button>
+
+      <!-- Botão Sair / Início -->
+      <button id="btn-exit-room" onclick="window.openExitModal()" title="Sair da Sala"
+        class="hidden bg-white/15 hover:bg-red-500/80 border border-white/20 px-3 py-2.5 rounded-xl transition text-xs font-extrabold">
+        ✕ Sair
+      </button>
+    </div>
+  </header>
+
+  <!-- ÁREA PRINCIPAL -->
+  <main class="relative z-10 flex-1 flex items-center justify-center p-4 sm:p-6">
+
+    <!-- ==================== 0. TELA INICIAL (ESCOLHA DE PAPEL) ==================== -->
+    <section id="view-landing" class="w-full max-w-4xl animate-pop">
+      <div class="text-center mb-8">
+        <div class="inline-block bg-yellow-400 text-[#25076b] font-black text-xs sm:text-sm px-4 py-1.5 rounded-full uppercase tracking-widest mb-3 shadow-lg">
+          Análise e Desenvolvimento de Sistemas • Multiplayer Ao Vivo
+        </div>
+        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight drop-shadow-md">
+          Tecnologias para Produtividade Acadêmica
+        </h1>
+        <p class="text-purple-200 font-semibold text-sm sm:text-lg mt-2">
+          12 Questões • Canva • Google Acadêmico • Google Apresentações • Integração • ABNT
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Cartão Professor -->
+        <button onclick="window.initHostSetup()"
+          class="btn-3d bg-white text-gray-900 rounded-3xl p-7 sm:p-8 text-left shadow-2xl border-b-8 border-purple-200 hover:border-yellow-400 group transition">
+          <div class="w-16 h-16 rounded-2xl bg-[#46178f] text-white flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-105 transition">
+            🖥️
+          </div>
+          <div class="text-xs font-black uppercase tracking-widest text-[#46178f] mb-1">
+            Computador / Projetor
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-gray-900 mb-2">
+            Sou Professor
+          </h2>
+          <p class="text-sm font-semibold text-gray-600 leading-relaxed">
+            Crie uma sala ao vivo, gere o PIN de 6 dígitos para projetar na tela e controle o ritmo das perguntas e o pódio.
+          </p>
+          <div class="mt-6 inline-flex items-center gap-2 font-black text-sm text-[#46178f]">
+            <span>Criar Sala Agora</span>
+            <span>➔</span>
+          </div>
+        </button>
+
+        <!-- Cartão Aluno -->
+        <button onclick="window.initStudentJoin()"
+          class="btn-3d bg-white text-gray-900 rounded-3xl p-7 sm:p-8 text-left shadow-2xl border-b-8 border-purple-200 hover:border-green-400 group transition">
+          <div class="w-16 h-16 rounded-2xl bg-[#26890c] text-white flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-105 transition">
+            📱
+          </div>
+          <div class="text-xs font-black uppercase tracking-widest text-[#26890c] mb-1">
+            Celular / Smartphone
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-gray-900 mb-2">
+            Sou Aluno
+          </h2>
+          <p class="text-sm font-semibold text-gray-600 leading-relaxed">
+            Digite o PIN projetado pelo professor, escolha seu apelido e responda rapidamente direto do seu celular!
+          </p>
+          <div class="mt-6 inline-flex items-center gap-2 font-black text-sm text-[#26890c]">
+            <span>Entrar com PIN</span>
+            <span>➔</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- ====================== VISÃO DO PROFESSOR (HOST) ========================== -->
+    <!-- ========================================================================= -->
+
+    <!-- HOST 1: LOBBY DA SALA -->
+    <section id="host-lobby" class="hidden w-full max-w-5xl animate-pop">
+      <div class="bg-white text-gray-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-white/40 mb-6">
+        <div class="flex flex-col lg:flex-row items-center justify-between gap-6">
+          <!-- PIN Gigante -->
+          <div class="text-center lg:text-left">
+            <span class="inline-block bg-purple-100 text-[#46178f] font-black text-xs px-3 py-1 rounded-full uppercase tracking-widest mb-2">
+              PIN da Sala — Digite no Celular
+            </span>
+            <div class="flex items-center justify-center lg:justify-start gap-3">
+              <div id="host-pin-display" class="text-5xl sm:text-7xl font-black tracking-widest text-[#25076b] select-all">
+                000000
+              </div>
+              <button onclick="window.copyRoomInfo()" id="btn-copy-pin"
+                class="bg-gray-100 hover:bg-purple-100 text-[#46178f] p-3.5 rounded-2xl font-extrabold text-xs sm:text-sm transition border border-gray-200">
+                📋 Copiar
+              </button>
+            </div>
+            <p id="copy-feedback" class="text-xs font-bold text-green-600 mt-1 h-4"></p>
+          </div>
+
+          <!-- Configuração de Tempo + Botão Iniciar -->
+          <div class="flex flex-col sm:flex-row lg:flex-col items-center gap-4 w-full lg:w-auto">
+            <div class="w-full">
+              <label class="block text-[11px] font-black uppercase tracking-wider text-gray-500 mb-1.5 text-center lg:text-left">
+                Tempo por Pergunta
+              </label>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="window.setHostTime(15)" data-htime="15"
+                  class="htime-btn py-2 px-4 rounded-xl font-extrabold text-sm border-2 border-gray-200 bg-gray-50 text-gray-700">
+                  15s
+                </button>
+                <button type="button" onclick="window.setHostTime(20)" data-htime="20"
+                  class="htime-btn py-2 px-4 rounded-xl font-extrabold text-sm border-2 border-[#46178f] bg-[#46178f] text-white shadow">
+                  20s
+                </button>
+                <button type="button" onclick="window.setHostTime(30)" data-htime="30"
+                  class="htime-btn py-2 px-4 rounded-xl font-extrabold text-sm border-2 border-gray-200 bg-gray-50 text-gray-700">
+                  30s
+                </button>
+              </div>
+            </div>
+
+            <button id="btn-host-start" onclick="window.hostStartGame()"
+              class="btn-3d btn-start w-full px-8 py-4 rounded-2xl text-white font-black text-lg uppercase tracking-wide">
+              Iniciar Jogo 🚀
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lista de Alunos Conectados em Tempo Real -->
+      <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6">
+        <div class="flex items-center justify-between mb-4">
+          <div class="flex items-center gap-2.5">
+            <span class="text-2xl">👥</span>
+            <h3 class="text-lg sm:text-xl font-black">Alunos na Sala</h3>
+          </div>
+          <span id="host-player-count" class="bg-yellow-400 text-[#25076b] font-black px-4 py-1 rounded-full text-sm">
+            0 conectados
+          </span>
+        </div>
+
+        <div id="host-players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 min-h-[120px]">
+          <div class="col-span-full flex flex-col items-center justify-center py-8 text-purple-200 text-sm font-bold">
+            <span class="text-3xl mb-2 animate-bounce">📱</span>
+            <span>Aguardando os alunos entrarem com o PIN acima...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOST 2: PERGUNTA & REVELAÇÃO NO PROJETOR -->
+    <section id="host-game" class="hidden w-full max-w-6xl flex flex-col gap-5 animate-pop">
+      <!-- Barra de status da rodada -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5">
+          <span id="host-q-num" class="bg-white text-[#25076b] font-black px-4 py-1.5 rounded-xl text-sm sm:text-base shadow">
+            1 / 12
+          </span>
+          <span id="host-q-cat" class="bg-purple-900/80 border border-white/20 text-purple-100 font-extrabold px-4 py-1.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider">
+            CANVA
+          </span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <!-- Contador de respostas recebidas -->
+          <div class="bg-white/15 border border-white/20 px-4 py-2 rounded-2xl text-center">
+            <div id="host-answers-count" class="text-xl sm:text-2xl font-black text-yellow-300 leading-none">0 / 0</div>
+            <div class="text-[10px] font-bold uppercase tracking-wider text-purple-200 mt-0.5">Respostas</div>
+          </div>
+
+          <!-- Cronômetro -->
+          <div id="host-timer-circle"
+            class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[#46178f] border-4 border-white flex flex-col items-center justify-center shadow-xl">
+            <span id="host-timer-val" class="text-2xl sm:text-3xl font-black leading-none">20</span>
+            <span class="text-[9px] font-bold uppercase tracking-widest opacity-80">seg</span>
+          </div>
+
+          <!-- Botão de ação do professor (Encerrar Tempo ou Ver Placar) -->
+          <button id="host-action-btn" onclick="window.handleHostRoundAction()"
+            class="btn-3d btn-next px-5 py-3.5 rounded-2xl font-black text-xs sm:text-sm uppercase shadow-lg">
+            Encerrar Tempo ⏭️
+          </button>
+        </div>
+      </div>
+
+      <!-- Enunciado Projetado -->
+      <div class="bg-white text-gray-900 rounded-3xl p-6 sm:p-9 shadow-2xl text-center border-b-8 border-gray-200">
+        <h2 id="host-question-text" class="text-2xl sm:text-3xl md:text-4xl font-black leading-snug">
+          Carregando pergunta...
+        </h2>
+      </div>
+
+      <!-- Gráfico de Barras da Turma (Aparece na fase 'reveal') -->
+      <div id="host-distribution-box" class="hidden bg-white/15 backdrop-blur-md border border-white/20 rounded-3xl p-5 animate-pop">
+        <div class="text-xs font-black uppercase tracking-widest text-purple-200 mb-3 text-center">
+          Distribuição das Respostas da Turma
+        </div>
+        <div class="grid grid-cols-4 gap-3 sm:gap-6 items-end h-32 max-w-2xl mx-auto px-4">
+          <div class="flex flex-col items-center h-full justify-end">
+            <span id="dist-count-0" class="font-black text-sm mb-1">0</span>
+            <div id="dist-bar-0" class="w-full bg-[#e21b3c] rounded-t-xl transition-all duration-700" style="height: 8%"></div>
+            <span class="text-xs font-black mt-1">▲ A</span>
+          </div>
+          <div class="flex flex-col items-center h-full justify-end">
+            <span id="dist-count-1" class="font-black text-sm mb-1">0</span>
+            <div id="dist-bar-1" class="w-full bg-[#1368ce] rounded-t-xl transition-all duration-700" style="height: 8%"></div>
+            <span class="text-xs font-black mt-1">◆ B</span>
+          </div>
+          <div class="flex flex-col items-center h-full justify-end">
+            <span id="dist-count-2" class="font-black text-sm mb-1">0</span>
+            <div id="dist-bar-2" class="w-full bg-[#d89e00] rounded-t-xl transition-all duration-700" style="height: 8%"></div>
+            <span class="text-xs font-black mt-1">● C</span>
+          </div>
+          <div class="flex flex-col items-center h-full justify-end">
+            <span id="dist-count-3" class="font-black text-sm mb-1">0</span>
+            <div id="dist-bar-3" class="w-full bg-[#26890c] rounded-t-xl transition-all duration-700" style="height: 8%"></div>
+            <span class="text-xs font-black mt-1">■ D</span>
+          </div>
+        </div>
+        <p id="host-explanation-text" class="text-center text-xs sm:text-sm font-bold text-yellow-200 mt-4 bg-black/25 py-2 px-4 rounded-xl">
+          Explicação
+        </p>
+      </div>
+
+      <!-- 4 Blocos Coloridos das Alternativas -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 sm:gap-4">
+        <div id="host-opt-0" class="opt-red rounded-2xl p-4 sm:p-6 flex items-center gap-4 text-white min-h-[86px] relative transition-all">
+          <div class="w-12 h-12 rounded-xl bg-black/20 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 100 100" fill="white"><polygon points="50,14 90,84 10,84" /></svg>
+          </div>
+          <span id="host-opt-text-0" class="text-base sm:text-xl font-extrabold leading-snug pr-8">A</span>
+          <span id="host-opt-check-0" class="hidden absolute right-4 text-2xl">✅</span>
+        </div>
+
+        <div id="host-opt-1" class="opt-blue rounded-2xl p-4 sm:p-6 flex items-center gap-4 text-white min-h-[86px] relative transition-all">
+          <div class="w-12 h-12 rounded-xl bg-black/20 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 100 100" fill="white"><polygon points="50,10 90,50 50,90 10,50" /></svg>
+          </div>
+          <span id="host-opt-text-1" class="text-base sm:text-xl font-extrabold leading-snug pr-8">B</span>
+          <span id="host-opt-check-1" class="hidden absolute right-4 text-2xl">✅</span>
+        </div>
+
+        <div id="host-opt-2" class="opt-yellow rounded-2xl p-4 sm:p-6 flex items-center gap-4 text-white min-h-[86px] relative transition-all">
+          <div class="w-12 h-12 rounded-xl bg-black/20 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 100 100" fill="white"><circle cx="50" cy="50" r="36" /></svg>
+          </div>
+          <span id="host-opt-text-2" class="text-base sm:text-xl font-extrabold leading-snug pr-8">C</span>
+          <span id="host-opt-check-2" class="hidden absolute right-4 text-2xl">✅</span>
+        </div>
+
+        <div id="host-opt-3" class="opt-green rounded-2xl p-4 sm:p-6 flex items-center gap-4 text-white min-h-[86px] relative transition-all">
+          <div class="w-12 h-12 rounded-xl bg-black/20 flex items-center justify-center shrink-0">
+            <svg class="w-7 h-7" viewBox="0 0 100 100" fill="white"><rect x="18" y="18" width="64" height="64" rx="6" /></svg>
+          </div>
+          <span id="host-opt-text-3" class="text-base sm:text-xl font-extrabold leading-snug pr-8">D</span>
+          <span id="host-opt-check-3" class="hidden absolute right-4 text-2xl">✅</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOST 3: PLACAR PARCIAL -->
+    <section id="host-leaderboard" class="hidden w-full max-w-3xl animate-pop">
+      <div class="text-center mb-5">
+        <span class="bg-white/15 px-4 py-1 rounded-full text-xs font-extrabold uppercase tracking-widest">
+          Classificação Ao Vivo
+        </span>
+        <h2 class="text-3xl sm:text-4xl font-black mt-2">Top Ranking da Turma 🏆</h2>
+      </div>
+
+      <div id="host-leaderboard-list" class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-4 sm:p-6 space-y-3 shadow-2xl max-h-[55vh] overflow-y-auto">
+      </div>
+
+      <div class="mt-6 flex justify-center">
+        <button id="btn-host-next-q" onclick="window.hostNextQuestion()"
+          class="btn-3d btn-next px-10 py-4 rounded-2xl font-black text-lg sm:text-xl uppercase tracking-wide">
+          Próxima Pergunta ➔
+        </button>
+      </div>
+    </section>
+
+    <!-- HOST 4: PÓDIO FINAL -->
+    <section id="host-podium" class="hidden w-full max-w-5xl animate-pop">
+      <div class="text-center mb-6">
+        <div class="inline-block bg-yellow-400 text-[#25076b] font-black text-xs sm:text-sm px-4 py-1 rounded-full uppercase tracking-widest mb-2">
+          Fim de Jogo • Resultados Finais
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-black drop-shadow">Pódio dos Campeões! 🎉</h2>
+      </div>
+
+      <div id="host-podium-visual" class="flex items-end justify-center gap-3 sm:gap-6 h-64 sm:h-72 max-w-2xl mx-auto mb-8 px-2">
+      </div>
+
+      <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 mb-6 max-w-3xl mx-auto">
+        <h3 class="text-sm font-black uppercase tracking-wider text-purple-200 mb-3">Classificação Geral</h3>
+        <div id="host-final-ranking" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-center gap-4 mb-6">
+        <button onclick="window.toggleHostReview()"
+          class="bg-white/20 hover:bg-white/30 border border-white/30 px-6 py-3.5 rounded-2xl font-extrabold text-sm sm:text-base transition">
+          📋 Ver Gabarito Completo
+        </button>
+        <button onclick="window.resetAllToHome()"
+          class="btn-3d btn-start px-8 py-3.5 rounded-2xl font-black text-base sm:text-lg uppercase">
+          🔄 Nova Sala
+        </button>
+      </div>
+
+      <div id="host-review-box" class="hidden bg-white text-gray-900 rounded-3xl p-6 shadow-2xl space-y-3">
+        <h3 class="text-xl font-black text-[#25076b] border-b pb-2">Gabarito Oficial — 12 Questões</h3>
+        <div id="host-review-list" class="space-y-3"></div>
+      </div>
+    </section>
+
+    <!-- ========================================================================= -->
+    <!-- ======================= VISÃO DO ALUNO (CELULAR) ======================== -->
+    <!-- ========================================================================= -->
+
+    <!-- ALUNO 1: FORMULÁRIO DE ENTRADA (PIN + APELIDO) -->
+    <section id="student-join" class="hidden w-full max-w-md animate-pop">
+      <div class="bg-white text-gray-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-white/40">
+        <div class="text-center mb-6">
+          <div class="w-14 h-14 rounded-2xl bg-[#26890c] text-white flex items-center justify-center text-2xl mx-auto mb-3 shadow">
+            📱
+          </div>
+          <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Entrar no Quiz</h2>
+          <p class="text-xs sm:text-sm font-semibold text-gray-500 mt-1">
+            Digite o PIN exibido na tela do professor
+          </p>
+        </div>
+
+        <form onsubmit="window.submitStudentJoin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs font-black uppercase tracking-wider text-gray-600 mb-1.5">
+              PIN da Sala (6 dígitos)
+            </label>
+            <input id="input-room-pin" type="tel" inputmode="numeric" maxlength="6" placeholder="Ex: 482910" required
+              class="w-full text-center text-3xl font-black tracking-[0.25em] py-3.5 px-4 rounded-2xl border-2 border-gray-300 focus:border-[#46178f] outline-none bg-gray-50" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-black uppercase tracking-wider text-gray-600 mb-1.5">
+              Seu Nome ou Apelido
+            </label>
+            <input id="input-player-name" type="text" maxlength="18" placeholder="Ex: Lucas Silva" required
+              class="w-full text-center text-lg font-extrabold py-3.5 px-4 rounded-2xl border-2 border-gray-300 focus:border-[#46178f] outline-none bg-gray-50" />
+          </div>
+
+          <div id="join-error-msg" class="hidden bg-red-100 text-red-700 text-xs font-extrabold p-3 rounded-xl text-center">
+          </div>
+
+          <button id="btn-submit-join" type="submit"
+            class="btn-3d btn-start w-full py-4 rounded-2xl text-white font-black text-lg uppercase tracking-wide mt-2">
+            Entrar na Sala 🚀
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ALUNO 2: LOBBY DE ESPERA NO CELULAR -->
+    <section id="student-lobby" class="hidden w-full max-w-md text-center animate-pop">
+      <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl p-8 shadow-2xl">
+        <div class="w-20 h-20 rounded-full bg-green-400 text-[#160442] flex items-center justify-center text-4xl mx-auto mb-4 animate-bounce shadow-lg">
+          ✅
+        </div>
+        <h2 class="text-2xl sm:text-3xl font-black mb-2">Você está dentro!</h2>
+        <p class="text-purple-200 font-bold text-sm sm:text-base mb-6">
+          Veja seu nome na tela do professor e aguarde o início da partida.
+        </p>
+        <div class="bg-white text-gray-900 rounded-2xl p-4 shadow-lg">
+          <div class="text-xs font-black uppercase text-gray-400">Seu Apelido</div>
+          <div id="student-lobby-name" class="text-2xl font-black text-[#46178f] mt-0.5">Aluno</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALUNO 3: CONTROLE DE RESPOSTA GIGANTE (4 FORMAS) -->
+    <section id="student-pad" class="hidden w-full max-w-lg flex flex-col gap-3 h-[78vh] animate-pop">
+      <div class="flex items-center justify-between bg-black/30 px-4 py-2.5 rounded-2xl">
+        <span id="student-q-indicator" class="font-black text-sm">Pergunta 1 / 12</span>
+        <span id="student-pad-timer" class="bg-yellow-400 text-[#25076b] font-black px-3 py-0.5 rounded-full text-sm">20s</span>
+      </div>
+
+      <!-- Grade 2x2 ocupando toda a tela do celular -->
+      <div id="student-buttons-grid" class="flex-1 grid grid-cols-2 gap-3.5">
+        <button onclick="window.studentSendAnswer(0)"
+          class="btn-3d opt-red rounded-3xl flex flex-col items-center justify-center p-4 shadow-xl">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="white">
+            <polygon points="50,14 90,84 10,84" />
+          </svg>
+          <span class="font-black text-xl mt-2 opacity-90">A</span>
+        </button>
+
+        <button onclick="window.studentSendAnswer(1)"
+          class="btn-3d opt-blue rounded-3xl flex flex-col items-center justify-center p-4 shadow-xl">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="white">
+            <polygon points="50,10 90,50 50,90 10,50" />
+          </svg>
+          <span class="font-black text-xl mt-2 opacity-90">B</span>
+        </button>
+
+        <button onclick="window.studentSendAnswer(2)"
+          class="btn-3d opt-yellow rounded-3xl flex flex-col items-center justify-center p-4 shadow-xl">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="white">
+            <circle cx="50" cy="50" r="36" />
+          </svg>
+          <span class="font-black text-xl mt-2 opacity-90">C</span>
+        </button>
+
+        <button onclick="window.studentSendAnswer(3)"
+          class="btn-3d opt-green rounded-3xl flex flex-col items-center justify-center p-4 shadow-xl">
+          <svg class="w-16 h-16 sm:w-20 sm:h-20" viewBox="0 0 100 100" fill="white">
+            <rect x="18" y="18" width="64" height="64" rx="6" />
+          </svg>
+          <span class="font-black text-xl mt-2 opacity-90">D</span>
+        </button>
+      </div>
+
+      <!-- Tela de espera após tocar na alternativa -->
+      <div id="student-waiting-answer" class="hidden flex-1 bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl flex flex-col items-center justify-center p-6 text-center">
+        <div class="w-16 h-16 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin mb-4"></div>
+        <h3 class="text-2xl font-black mb-1">Resposta Enviada!</h3>
+        <p class="text-purple-200 font-semibold text-sm">
+          Olhe para a tela do professor e aguarde o resultado...
+        </p>
+      </div>
+    </section>
+
+    <!-- ALUNO 4: FEEDBACK DA RODADA / PLACAR / PÓDIO NO CELULAR -->
+    <section id="student-result" class="hidden w-full max-w-md text-center animate-pop">
+      <div id="student-result-card" class="rounded-3xl p-8 shadow-2xl border-4 border-white/30 bg-[#26890c]">
+        <div id="student-res-icon" class="text-6xl mb-3">🎉</div>
+        <h2 id="student-res-title" class="text-3xl font-black mb-1">Correto!</h2>
+        <div id="student-res-points" class="inline-block bg-black/25 px-4 py-1.5 rounded-full font-black text-lg mb-4">
+          +920 pts
+        </div>
+        <p id="student-res-sub" class="text-sm font-bold opacity-90 mb-6">
+          Você está em 1º lugar!
+        </p>
+
+        <div class="bg-black/25 rounded-2xl p-4 flex items-center justify-around">
+          <div>
+            <div class="text-[11px] uppercase font-bold opacity-75">Pontuação Total</div>
+            <div id="student-total-score" class="text-2xl font-black">920</div>
+          </div>
+          <div class="h-8 w-px bg-white/20"></div>
+          <div>
+            <div class="text-[11px] uppercase font-bold opacity-75">Posição</div>
+            <div id="student-rank-pos" class="text-2xl font-black">1º</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DE CONFIRMAÇÃO DE SAÍDA -->
+  <div id="exit-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white text-gray-900 rounded-3xl p-6 max-w-sm w-full text-center shadow-2xl animate-pop">
+      <div class="text-4xl mb-2">⚠️</div>
+      <h3 class="text-xl font-black mb-2">Sair da sala atual?</h3>
+      <p class="text-sm text-gray-600 font-medium mb-6">Você será desconectado da partida ao vivo.</p>
+      <div class="flex gap-3">
+        <button onclick="window.closeExitModal()" class="flex-1 py-3 rounded-xl bg-gray-200 hover:bg-gray-300 font-extrabold text-gray-800">
+          Cancelar
+        </button>
+        <button onclick="window.resetAllToHome()" class="flex-1 py-3 rounded-xl bg-[#e21b3c] hover:bg-red-700 font-extrabold text-white">
+          Sair
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RODAPÉ -->
+  <footer class="relative z-10 text-center py-2 text-[11px] font-semibold text-purple-200/70">
+    Quiz Multiplayer Ao Vivo • Análise e Desenvolvimento de Sistemas (ADS)
+  </footer>
+
+  <!-- ==================== FIREBASE & LÓGICA DO JOGO ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
+      onSnapshot, collection, getDocs
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ==================== 12 QUESTÕES OFICIAIS DO DOCUMENTO ====================
+    const QUESTIONS = [
+      {
+        category: "CANVA",
+        question: "Qual é a principal finalidade do Canva?",
+        options: [
+          "Criar e editar materiais visuais.",
+          "Pesquisar artigos científicos.",
+          "Desenvolver códigos de programação.",
+          "Armazenar arquivos na nuvem."
+        ],
+        correct: 0,
+        explanation: "O Canva é uma plataforma de design gráfico online voltada à criação e edição de apresentações, infográficos e materiais visuais."
+      },
+      {
+        category: "CANVA",
+        question: "Ao utilizar um modelo pronto no Canva, o estudante pode:",
+        options: [
+          "Apenas visualizar o modelo.",
+          "Editar textos, imagens, cores e elementos.",
+          "Utilizá-lo somente como PDF.",
+          "Alterar apenas o título."
+        ],
+        correct: 1,
+        explanation: "Os templates prontos são personalizáveis: é possível alterar textos, cores, fotos, fontes e elementos gráficos."
+      },
+      {
+        category: "GOOGLE ACADÊMICO",
+        question: "Para que serve o Google Acadêmico?",
+        options: [
+          "Criar apresentações profissionais.",
+          "Pesquisar artigos científicos, livros, teses e outros materiais acadêmicos.",
+          "Editar fotografias.",
+          "Criar documentos de texto."
+        ],
+        correct: 1,
+        explanation: "O Google Acadêmico indexa artigos científicos, livros, dissertações e teses de fontes acadêmicas confiáveis."
+      },
+      {
+        category: "GOOGLE ACADÊMICO",
+        question: "Qual pesquisa seria mais adequada para encontrar estudos sobre inteligência artificial na educação?",
+        options: [
+          "Inteligência artificial educação artigos científicos.",
+          "Fotos de computadores modernos.",
+          "Melhores aplicativos de celular.",
+          "Como montar um computador."
+        ],
+        correct: 0,
+        explanation: "Termos objetivos e acadêmicos direcionam a busca para produções científicas relevantes sobre o tema."
+      },
+      {
+        category: "GOOGLE ACADÊMICO",
+        question: "Ao encontrar um artigo no Google Acadêmico, o que devemos observar antes de utilizá-lo?",
+        options: [
+          "Somente o tamanho do arquivo.",
+          "A quantidade de imagens.",
+          "A relevância, autoria, publicação e data do estudo.",
+          "A cor da página."
+        ],
+        correct: 2,
+        explanation: "Verificar autoria, periódico/evento, atualidade e relevância assegura qualidade científica às referências."
+      },
+      {
+        category: "GOOGLE ACADÊMICO",
+        question: "O recurso 'Citado por' permite:",
+        options: [
+          "Visualizar trabalhos que citaram determinada publicação.",
+          "Baixar automaticamente todos os artigos.",
+          "Editar o conteúdo do artigo.",
+          "Enviar o artigo por e-mail."
+        ],
+        correct: 0,
+        explanation: "O link 'Citado por' mostra publicações posteriores que referenciaram aquele estudo, revelando sua repercussão."
+      },
+      {
+        category: "GOOGLE APRESENTAÇÕES",
+        question: "Qual é a principal finalidade do Google Apresentações?",
+        options: [
+          "Criar planilhas financeiras.",
+          "Produzir apresentações organizadas em slides.",
+          "Pesquisar artigos científicos.",
+          "Editar vídeos profissionais."
+        ],
+        correct: 1,
+        explanation: "O Google Apresentações é uma ferramenta colaborativa em nuvem criada para montar e exibir apresentações em slides."
+      },
+      {
+        category: "GOOGLE APRESENTAÇÕES",
+        question: "Em uma apresentação acadêmica, qual é a melhor prática?",
+        options: [
+          "Colocar todo o texto do trabalho nos slides.",
+          "Utilizar fontes pequenas para caber mais conteúdo.",
+          "Organizar ideias em tópicos curtos e utilizar elementos visuais.",
+          "Utilizar muitas animações em todos os slides."
+        ],
+        correct: 2,
+        explanation: "Slides claros usam tópicos objetivos e recursos visuais como apoio à fala, sem sobrecarregar a leitura."
+      },
+      {
+        category: "GOOGLE APRESENTAÇÕES",
+        question: "Para adicionar uma imagem a um slide, o estudante deve:",
+        options: [
+          "Utilizar a opção de inserir imagem.",
+          "Excluir o slide e criar outro.",
+          "Abrir o Google Acadêmico.",
+          "Alterar o nome do arquivo."
+        ],
+        correct: 0,
+        explanation: "Basta usar o menu 'Inserir > Imagem' para adicionar figuras do computador, Google Drive ou web."
+      },
+      {
+        category: "INTEGRAÇÃO",
+        question: "Um estudante precisa pesquisar artigos sobre segurança da informação, criar slides e apresentar os resultados. Qual sequência de ferramentas faz mais sentido?",
+        options: [
+          "Canva, Google Acadêmico e calculadora.",
+          "Google Acadêmico, Google Apresentações ou Canva.",
+          "Google Apresentações, editor de fotos e Canva.",
+          "Canva, Google Documentos e calculadora."
+        ],
+        correct: 1,
+        explanation: "Primeiro pesquisa-se o referencial no Google Acadêmico e depois produz-se os slides no Google Apresentações ou Canva."
+      },
+      {
+        category: "INTEGRAÇÃO",
+        question: "Qual das alternativas apresenta uma atitude adequada no uso das ferramentas digitais?",
+        options: [
+          "Copiando trabalhos sem indicar as fontes.",
+          "Utilizar imagens e textos sem verificar sua origem.",
+          "Compartilhar arquivos sem conferir as permissões.",
+          "Produzir conteúdo próprio, verificar fontes e respeitar direitos autorais."
+        ],
+        correct: 3,
+        explanation: "A integridade acadêmica exige produção autoral, checagem de fontes e respeito aos direitos autorais."
+      },
+      {
+        category: "NORMAS ABNT",
+        question: "Qual a formatação básica segundo a ABNT?",
+        options: [
+          "Arial 10; simples; recuo 1 cm.",
+          "Arial ou Times 12; 1,5; recuo 1,25 cm.",
+          "Arial 14; duplo; sem recuo.",
+          "Times 10; simples; recuo 2 cm."
+        ],
+        correct: 1,
+        explanation: "A norma ABNT NBR 14724 define fonte Arial ou Times New Roman tamanho 12, espaçamento 1,5 e recuo de 1,25 cm."
+      }
+    ];
+
+    // ==================== INICIALIZAÇÃO FIREBASE ====================
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'quiz-ads-live';
+    const firebaseConfig = JSON.parse(__firebase_config);
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let role = null; // 'host' ou 'student'
+    let roomPin = null;
+    let playerId = null;
+    let playerName = null;
+    let hostTimeSetting = 20;
+
+    let roomData = null;
+    let playersMap = {};
+    let answersMap = {};
+
+    let unsubRoom = null;
+    let unsubPlayers = null;
+    let unsubAnswers = null;
+
+    let hostTimerInterval = null;
+    let studentTimerInterval = null;
+    let isRevealing = false;
+    let soundEnabled = true;
+
+    async function ensureAuth() {
+      if (currentUser) return currentUser;
+      try {
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+        document.getElementById('conn-status').textContent = '🟢 Online';
+        return currentUser;
+      } catch (err) {
+        console.error("Erro na autenticação:", err);
+        document.getElementById('conn-status').textContent = '🔴 Erro de Conexão';
+        throw err;
+      }
+    }
+
+    // ==================== ÁUDIO SINTETIZADO (WEB AUDIO API) ====================
+    let audioCtx = null;
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+    }
+
+    function playTone(freq, type = 'sine', duration = 0.15, gainVal = 0.12, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function playGongSound() {
+      playTone(523.25, 'triangle', 0.16, 0.16, 0);
+      playTone(659.25, 'triangle', 0.16, 0.16, 0.1);
+      playTone(783.99, 'triangle', 0.3, 0.18, 0.2);
+    }
+
+    function playFanfareSound() {
+      const notes = [523.25, 659.25, 783.99, 1046.50, 783.99, 1046.50];
+      const times = [0, 0.12, 0.24, 0.36, 0.54, 0.68];
+      notes.forEach((n, i) => playTone(n, 'triangle', i === 5 ? 0.55 : 0.16, 0.18, times[i]));
+    }
+
+    window.toggleSound = function () {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Som' : 'Mudo';
+      if (soundEnabled) playTone(660, 'sine', 0.1, 0.1);
+    };
+
+    // ==================== CONTROLE DE TELAS ====================
+    const ALL_VIEWS = [
+      'view-landing',
+      'host-lobby', 'host-game', 'host-leaderboard', 'host-podium',
+      'student-join', 'student-lobby', 'student-pad', 'student-result'
+    ];
+
+    function showOnlyView(viewId) {
+      ALL_VIEWS.forEach(id => document.getElementById(id).classList.add('hidden'));
+      document.getElementById(viewId).classList.remove('hidden');
+
+      const inRoom = viewId !== 'view-landing' && viewId !== 'student-join';
+      document.getElementById('btn-exit-room').classList.toggle('hidden', !inRoom);
+      document.getElementById('header-room-badge').classList.toggle('hidden', !roomPin);
+      if (roomPin) document.getElementById('header-pin-text').textContent = roomPin;
+    }
+
+    // ==================== FLUXO DO PROFESSOR (HOST) ====================
+    window.initHostSetup = async function () {
+      initAudio();
+      await ensureAuth();
+      if (!currentUser) return;
+
+      role = 'host';
+      // Gera PIN único de 6 dígitos
+      let generatedPin = '';
+      let exists = true;
+      while (exists) {
+        generatedPin = Math.floor(100000 + Math.random() * 900000).toString();
+        const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', generatedPin));
+        exists = snap.exists();
+      }
+
+      roomPin = generatedPin;
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin);
+      await setDoc(roomRef, {
+        pin: roomPin,
+        hostUid: currentUser.uid,
+        phase: 'lobby',
+        questionIndex: 0,
+        timeLimit: hostTimeSetting,
+        questionStartTime: 0,
+        createdAt: Date.now()
+      });
+
+      document.getElementById('host-pin-display').textContent = roomPin;
+      showOnlyView('host-lobby');
+      subscribeHostListeners();
+    };
+
+    window.setHostTime = async function (sec) {
+      hostTimeSetting = sec;
+      document.querySelectorAll('.htime-btn').forEach(btn => {
+        const val = Number(btn.dataset.htime);
+        if (val === sec) {
+          btn.className = 'htime-btn py-2 px-4 rounded-xl font-extrabold text-sm border-2 border-[#46178f] bg-[#46178f] text-white shadow';
+        } else {
+          btn.className = 'htime-btn py-2 px-4 rounded-xl font-extrabold text-sm border-2 border-gray-200 bg-gray-50 text-gray-700';
+        }
+      });
+
+      if (roomPin && currentUser) {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin), {
+          timeLimit: sec
+        });
+      }
+    };
+
+    window.copyRoomInfo = function () {
+      const textToCopy = `Entre no Quiz ADS! PIN da Sala: ${roomPin}`;
+      const tempInput = document.createElement('input');
+      tempInput.value = textToCopy;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+
+      const fb = document.getElementById('copy-feedback');
+      fb.textContent = '✔ PIN copiado para a área de transferência!';
+      setTimeout(() => { fb.textContent = ''; }, 2500);
+    };
+
+    function subscribeHostListeners() {
+      cleanupListeners();
+
+      // 1. Ouve a sala
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin);
+      unsubRoom = onSnapshot(roomRef, (snap) => {
+        if (!snap.exists()) return;
+        roomData = snap.data();
+        renderHostState();
+      }, (err) => console.error("Erro sala host:", err));
+
+      // 2. Ouve jogadores da sala
+      const playersCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomPin}_players`);
+      unsubPlayers = onSnapshot(playersCol, (snap) => {
+        playersMap = {};
+        snap.forEach(d => { playersMap[d.id] = d.data(); });
+        updateHostPlayersUI();
+        checkAutoRevealIfAllAnswered();
+      }, (err) => console.error("Erro jogadores host:", err));
+
+      // 3. Ouve respostas enviadas
+      const answersCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomPin}_answers`);
+      unsubAnswers = onSnapshot(answersCol, (snap) => {
+        answersMap = {};
+        snap.forEach(d => { answersMap[d.id] = d.data(); });
+        updateHostAnswersCounter();
+        checkAutoRevealIfAllAnswered();
+      }, (err) => console.error("Erro respostas host:", err));
+    }
+
+    function updateHostPlayersUI() {
+      const list = Object.values(playersMap);
+      document.getElementById('host-player-count').textContent = `${list.length} conectado${list.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById('host-players-grid');
+      if (list.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full flex flex-col items-center justify-center py-8 text-purple-200 text-sm font-bold">
+            <span class="text-3xl mb-2 animate-bounce">📱</span>
+            <span>Aguardando os alunos entrarem com o PIN acima...</span>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = '';
+      list.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'bg-white text-gray-900 rounded-2xl px-4 py-3 font-extrabold text-sm sm:text-base flex items-center justify-between shadow-md animate-pop';
+        card.innerHTML = `
+          <div class="flex items-center gap-2 truncate">
+            <span class="text-lg">🎓</span>
+            <span class="truncate">${escapeHtml(p.name)}</span>
+          </div>
+          <button onclick="window.kickPlayer('${p.id}')" title="Remover aluno" class="text-gray-400 hover:text-red-600 text-xs font-black ml-2">✕</button>
+        `;
+        grid.appendChild(card);
+      });
+      updateHostAnswersCounter();
+    }
+
+    window.kickPlayer = async function (pid) {
+      if (!currentUser || !roomPin) return;
+      await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${roomPin}_players`, pid));
+    };
+
+    function getCurrentRoundAnswers() {
+      if (!roomData) return [];
+      const qIdx = roomData.questionIndex;
+      return Object.values(answersMap).filter(a => a.questionIndex === qIdx);
+    }
+
+    function updateHostAnswersCounter() {
+      if (!roomData) return;
+      const totalPlayers = Object.keys(playersMap).length;
+      const roundAnswers = getCurrentRoundAnswers().length;
+      document.getElementById('host-answers-count').textContent = `${roundAnswers} / ${totalPlayers}`;
+    }
+
+    function checkAutoRevealIfAllAnswered() {
+      if (!roomData || roomData.phase !== 'question' || isRevealing) return;
+      const totalPlayers = Object.keys(playersMap).length;
+      const roundAnswers = getCurrentRoundAnswers().length;
+      if (totalPlayers > 0 && roundAnswers >= totalPlayers) {
+        window.revealQuestionResults();
+      }
+    }
+
+    window.hostStartGame = async function () {
+      if (!currentUser || !roomPin) return;
+      initAudio();
+      playTone(523.25, 'triangle', 0.15, 0.15);
+      await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin), {
+        phase: 'question',
+        questionIndex: 0,
+        questionStartTime: Date.now()
+      });
+    };
+
+    function renderHostState() {
+      if (!roomData) return;
+      const q = QUESTIONS[roomData.questionIndex];
+
+      if (roomData.phase === 'lobby') {
+        showOnlyView('host-lobby');
+      } else if (roomData.phase === 'question') {
+        isRevealing = false;
+        showOnlyView('host-game');
+        document.getElementById('host-q-num').textContent = `${roomData.questionIndex + 1} / ${QUESTIONS.length}`;
+        document.getElementById('host-q-cat').textContent = q.category;
+        document.getElementById('host-question-text').textContent = q.question;
+        document.getElementById('host-distribution-box').classList.add('hidden');
+
+        const actionBtn = document.getElementById('host-action-btn');
+        actionBtn.textContent = 'Encerrar Tempo ⏭️';
+
+        for (let i = 0; i < 4; i++) {
+          const box = document.getElementById(`host-opt-${i}`);
+          const chk = document.getElementById(`host-opt-check-${i}`);
+          document.getElementById(`host-opt-text-${i}`).textContent = q.options[i];
+          box.classList.remove('answer-correct', 'answer-dimmed');
+          chk.classList.add('hidden');
+        }
+
+        updateHostAnswersCounter();
+        startHostCountdown();
+      } else if (roomData.phase === 'reveal') {
+        clearInterval(hostTimerInterval);
+        showOnlyView('host-game');
+        document.getElementById('host-q-num').textContent = `${roomData.questionIndex + 1} / ${QUESTIONS.length}`;
+        document.getElementById('host-q-cat').textContent = q.category;
+        document.getElementById('host-question-text').textContent = q.question;
+
+        const actionBtn = document.getElementById('host-action-btn');
+        actionBtn.textContent = roomData.questionIndex >= QUESTIONS.length - 1 ? 'Ver Pódio Final 🏆' : 'Ver Placar Parcial ➔';
+
+        for (let i = 0; i < 4; i++) {
+          const box = document.getElementById(`host-opt-${i}`);
+          const chk = document.getElementById(`host-opt-check-${i}`);
+          document.getElementById(`host-opt-text-${i}`).textContent = q.options[i];
+          if (i === q.correct) {
+            box.classList.add('answer-correct');
+            box.classList.remove('answer-dimmed');
+            chk.classList.remove('hidden');
+          } else {
+            box.classList.add('answer-dimmed');
+            box.classList.remove('answer-correct');
+            chk.classList.add('hidden');
+          }
+        }
+
+        // Gráfico de distribuição
+        const roundAns = getCurrentRoundAnswers();
+        const counts = [0, 0, 0, 0];
+        roundAns.forEach(a => {
+          if (a.selected >= 0 && a.selected <= 3) counts[a.selected]++;
+        });
+        const maxCount = Math.max(1, ...counts);
+        for (let i = 0; i < 4; i++) {
+          document.getElementById(`dist-count-${i}`).textContent = counts[i];
+          const pct = Math.max(10, Math.round((counts[i] / maxCount) * 100));
+          document.getElementById(`dist-bar-${i}`).style.height = `${pct}%`;
+        }
+        document.getElementById('host-explanation-text').textContent = `💡 ${q.explanation}`;
+        document.getElementById('host-distribution-box').classList.remove('hidden');
+      } else if (roomData.phase === 'leaderboard') {
+        clearInterval(hostTimerInterval);
+        showOnlyView('host-leaderboard');
+        renderHostLeaderboard();
+      } else if (roomData.phase === 'podium') {
+        clearInterval(hostTimerInterval);
+        showOnlyView('host-podium');
+        renderHostPodium();
+      }
+    }
+
+    function startHostCountdown() {
+      clearInterval(hostTimerInterval);
+      const circle = document.getElementById('host-timer-circle');
+      const valEl = document.getElementById('host-timer-val');
+      circle.classList.remove('timer-urgent');
+
+      const updateTick = () => {
+        const elapsed = (Date.now() - roomData.questionStartTime) / 1000;
+        const left = Math.max(0, Math.ceil(roomData.timeLimit - elapsed));
+        valEl.textContent = left;
+
+        if (left <= 5 && left > 0) {
+          circle.classList.add('timer-urgent');
+          playTone(880, 'triangle', 0.08, 0.12);
+        } else if (left > 5) {
+          playTone(520, 'triangle', 0.06, 0.06);
+        }
+
+        if (left <= 0) {
+          clearInterval(hostTimerInterval);
+          window.revealQuestionResults();
+        }
+      };
+
+      updateTick();
+      hostTimerInterval = setInterval(updateTick, 1000);
+    }
+
+    window.revealQuestionResults = async function () {
+      if (isRevealing || !roomData || roomData.phase !== 'question') return;
+      isRevealing = true;
+      clearInterval(hostTimerInterval);
+
+      const qIdx = roomData.questionIndex;
+      const q = QUESTIONS[qIdx];
+      const roundAns = getCurrentRoundAnswers();
+      const ansByPlayer = {};
+      roundAns.forEach(a => { ansByPlayer[a.playerId] = a; });
+
+      // Calcula pontuação e atualiza cada jogador no Firestore
+      const updates = Object.values(playersMap).map(async (player) => {
+        const ans = ansByPlayer[player.id];
+        let earned = 0;
+        let newStreak = 0;
+        let newCorrectCount = player.correctCount || 0;
+
+        if (ans && ans.selected === q.correct) {
+          newStreak = (player.streak || 0) + 1;
+          newCorrectCount++;
+          const elapsedSec = Math.max(0, (ans.answeredAt - roomData.questionStartTime) / 1000);
+          const ratio = Math.max(0, 1 - (elapsedSec / roomData.timeLimit) / 2);
+          const speedPts = Math.max(500, Math.round(1000 * ratio));
+          const streakBonus = newStreak >= 2 ? Math.min((newStreak - 1) * 100, 300) : 0;
+          earned = speedPts + streakBonus;
+        }
+
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${roomPin}_players`, player.id), {
+          score: (player.score || 0) + earned,
+          lastEarned: earned,
+          lastCorrect: !!(ans && ans.selected === q.correct),
+          lastQuestionIndex: qIdx,
+          streak: newStreak,
+          correctCount: newCorrectCount
+        });
+      });
+
+      await Promise.all(updates);
+      playGongSound();
+
+      await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin), {
+        phase: 'reveal'
+      });
+    };
+
+    window.handleHostRoundAction = async function () {
+      if (!roomData) return;
+      if (roomData.phase === 'question') {
+        await window.revealQuestionResults();
+      } else if (roomData.phase === 'reveal') {
+        const isLast = roomData.questionIndex >= QUESTIONS.length - 1;
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin), {
+          phase: isLast ? 'podium' : 'leaderboard'
+        });
+      }
+    };
+
+    function renderHostLeaderboard() {
+      const sorted = Object.values(playersMap).sort((a, b) => (b.score || 0) - (a.score || 0));
+      const container = document.getElementById('host-leaderboard-list');
+      container.innerHTML = '';
+
+      sorted.forEach((p, idx) => {
+        const medal = idx === 0 ? '👑' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}º`;
+        const row = document.createElement('div');
+        row.className = 'bg-white text-gray-900 rounded-2xl p-4 shadow-md flex items-center justify-between';
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-xl bg-purple-100 text-[#25076b] font-black flex items-center justify-center shrink-0">${medal}</span>
+            <span class="font-black text-base sm:text-lg truncate">${escapeHtml(p.name)}</span>
+            ${(p.streak || 0) >= 2 ? `<span class="bg-orange-100 text-orange-700 text-xs font-extrabold px-2 py-0.5 rounded-full">🔥 ${p.streak}</span>` : ''}
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-lg sm:text-xl font-black text-[#46178f]">${(p.score || 0).toLocaleString('pt-BR')}</div>
+            ${(p.lastEarned || 0) > 0 ? `<div class="text-xs font-extrabold text-green-600">+${p.lastEarned}</div>` : `<div class="text-xs font-bold text-gray-400">+0</div>`}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    window.hostNextQuestion = async function () {
+      if (!roomData) return;
+      const nextIdx = roomData.questionIndex + 1;
+      if (nextIdx < QUESTIONS.length) {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin), {
+          phase: 'question',
+          questionIndex: nextIdx,
+          questionStartTime: Date.now()
+        });
+      } else {
+        await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin), {
+          phase: 'podium'
+        });
+      }
+    };
+
+    function renderHostPodium() {
+      playFanfareSound();
+      launchConfetti();
+
+      const sorted = Object.values(playersMap).sort((a, b) => (b.score || 0) - (a.score || 0));
+      const podiumBox = document.getElementById('host-podium-visual');
+      podiumBox.innerHTML = '';
+
+      const slots = [];
+      if (sorted[1]) slots.push({ p: sorted[1], h: 'h-40 sm:h-48', bg: 'from-slate-300 to-slate-400 text-slate-900', badge: '🥈 2º' });
+      if (sorted[0]) slots.push({ p: sorted[0], h: 'h-52 sm:h-64', bg: 'from-yellow-300 to-amber-500 text-amber-950', badge: '👑 1º' });
+      if (sorted[2]) slots.push({ p: sorted[2], h: 'h-32 sm:h-36', bg: 'from-amber-600 to-amber-800 text-white', badge: '🥉 3º' });
+
+      slots.forEach((s, i) => {
+        const col = document.createElement('div');
+        col.className = 'flex-1 max-w-[180px] flex flex-col items-center justify-end h-full';
+        col.innerHTML = `
+          <div class="text-center mb-2 px-1">
+            <div class="font-black text-sm sm:text-lg truncate max-w-[150px]">${escapeHtml(s.p.name)}</div>
+            <div class="text-xs sm:text-sm font-extrabold text-yellow-300">${(s.p.score || 0).toLocaleString('pt-BR')} pts</div>
+          </div>
+          <div style="animation-delay: ${i * 150}ms"
+            class="podium-pillar w-full ${s.h} bg-gradient-to-b ${s.bg} rounded-t-2xl shadow-2xl flex flex-col items-center justify-start pt-4 border-t-4 border-white/60">
+            <span class="text-xl sm:text-3xl font-black">${s.badge}</span>
+            <span class="text-xs font-bold opacity-80 mt-1">${s.p.correctCount || 0} acertos</span>
+          </div>
+        `;
+        podiumBox.appendChild(col);
+      });
+
+      const fullRank = document.getElementById('host-final-ranking');
+      fullRank.innerHTML = '';
+      sorted.forEach((p, idx) => {
+        const div = document.createElement('div');
+        div.className = 'flex items-center justify-between bg-white/10 px-4 py-2.5 rounded-xl text-sm font-bold';
+        div.innerHTML = `
+          <span>${idx + 1}º • ${escapeHtml(p.name)}</span>
+          <span class="text-yellow-300 font-black">${(p.score || 0).toLocaleString('pt-BR')} pts (${p.correctCount || 0}/12)</span>
+        `;
+        fullRank.appendChild(div);
+      });
+
+      // Prepara gabarito completo
+      const revList = document.getElementById('host-review-list');
+      revList.innerHTML = '';
+      QUESTIONS.forEach((q, idx) => {
+        const item = document.createElement('div');
+        item.className = 'p-3.5 rounded-2xl bg-gray-50 border border-gray-200';
+        item.innerHTML = `
+          <div class="text-xs font-black text-purple-700 uppercase">${idx + 1}. ${q.category}</div>
+          <div class="font-extrabold text-gray-900 text-sm mt-0.5">${q.question}</div>
+          <div class="text-xs font-bold text-green-700 mt-1">✔ ${q.options[q.correct]}</div>
+        `;
+        revList.appendChild(item);
+      });
+    }
+
+    window.toggleHostReview = function () {
+      const box = document.getElementById('host-review-box');
+      box.classList.toggle('hidden');
+      if (!box.classList.contains('hidden')) box.scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // ==================== FLUXO DO ALUNO (CELULAR) ====================
+    window.initStudentJoin = async function () {
+      initAudio();
+      await ensureAuth();
+      role = 'student';
+      document.getElementById('join-error-msg').classList.add('hidden');
+      showOnlyView('student-join');
+    };
+
+    window.submitStudentJoin = async function (e) {
+      e.preventDefault();
+      initAudio();
+      const pinInput = document.getElementById('input-room-pin').value.trim();
+      const nameInput = document.getElementById('input-player-name').value.trim();
+      const errBox = document.getElementById('join-error-msg');
+      const btn = document.getElementById('btn-submit-join');
+
+      if (!/^\d{6}$/.test(pinInput)) {
+        errBox.textContent = 'Digite um PIN válido de 6 dígitos.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (!nameInput) {
+        errBox.textContent = 'Digite seu nome ou apelido.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Conectando...';
+      errBox.classList.add('hidden');
+
+      try {
+        await ensureAuth();
+        const roomSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', pinInput));
+        if (!roomSnap.exists()) {
+          errBox.textContent = 'Sala não encontrada! Confira o PIN na tela do professor.';
+          errBox.classList.remove('hidden');
+          btn.disabled = false;
+          btn.textContent = 'Entrar na Sala 🚀';
+          return;
+        }
+
+        roomPin = pinInput;
+        playerName = nameInput;
+        playerId = sessionStorage.getItem(`quiz_pid_${roomPin}`) || currentUser.uid;
+        sessionStorage.setItem(`quiz_pid_${roomPin}`, playerId);
+        sessionStorage.setItem('quiz_active_pin', roomPin);
+        sessionStorage.setItem('quiz_active_name', playerName);
+
+        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${roomPin}_players`, playerId), {
+          id: playerId,
+          name: playerName,
+          score: 0,
+          streak: 0,
+          correctCount: 0,
+          lastEarned: 0,
+          lastCorrect: false,
+          lastQuestionIndex: -1,
+          joinedAt: Date.now()
+        }, { merge: true });
+
+        document.getElementById('student-lobby-name').textContent = playerName;
+        playTone(659.25, 'triangle', 0.15, 0.15);
+        subscribeStudentListeners();
+      } catch (err) {
+        console.error(err);
+        errBox.textContent = 'Erro ao entrar na sala. Tente novamente.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Entrar na Sala 🚀';
+      }
+    };
+
+    function subscribeStudentListeners() {
+      cleanupListeners();
+
+      const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin);
+      unsubRoom = onSnapshot(roomRef, (snap) => {
+        if (!snap.exists()) {
+          window.resetAllToHome();
+          return;
+        }
+        roomData = snap.data();
+        renderStudentState();
+      }, (err) => console.error("Erro sala aluno:", err));
+
+      const playersCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomPin}_players`);
+      unsubPlayers = onSnapshot(playersCol, (snap) => {
+        playersMap = {};
+        snap.forEach(d => { playersMap[d.id] = d.data(); });
+        if (roomData && (roomData.phase === 'reveal' || roomData.phase === 'leaderboard' || roomData.phase === 'podium')) {
+          renderStudentResultCard();
+        }
+      }, (err) => console.error("Erro jogadores aluno:", err));
+    }
+
+    function renderStudentState() {
+      if (!roomData) return;
+
+      if (roomData.phase === 'lobby') {
+        clearInterval(studentTimerInterval);
+        showOnlyView('student-lobby');
+      } else if (roomData.phase === 'question') {
+        showOnlyView('student-pad');
+        document.getElementById('student-q-indicator').textContent = `Pergunta ${roomData.questionIndex + 1} / ${QUESTIONS.length}`;
+
+        const alreadyAnswered = sessionStorage.getItem(`answered_${roomPin}_${roomData.questionIndex}`) === '1';
+        document.getElementById('student-buttons-grid').classList.toggle('hidden', alreadyAnswered);
+        document.getElementById('student-waiting-answer').classList.toggle('hidden', !alreadyAnswered);
+
+        startStudentCountdown();
+      } else if (roomData.phase === 'reveal' || roomData.phase === 'leaderboard' || roomData.phase === 'podium') {
+        clearInterval(studentTimerInterval);
+        showOnlyView('student-result');
+        renderStudentResultCard();
+      }
+    }
+
+    function startStudentCountdown() {
+      clearInterval(studentTimerInterval);
+      const timerEl = document.getElementById('student-pad-timer');
+      const tick = () => {
+        const elapsed = (Date.now() - roomData.questionStartTime) / 1000;
+        const left = Math.max(0, Math.ceil(roomData.timeLimit - elapsed));
+        timerEl.textContent = `${left}s`;
+        if (left <= 0) clearInterval(studentTimerInterval);
+      };
+      tick();
+      studentTimerInterval = setInterval(tick, 1000);
+    }
+
+    window.studentSendAnswer = async function (optionIdx) {
+      if (!roomData || roomData.phase !== 'question' || !currentUser) return;
+      const qIdx = roomData.questionIndex;
+      const key = `answered_${roomPin}_${qIdx}`;
+      if (sessionStorage.getItem(key) === '1') return;
+
+      sessionStorage.setItem(key, '1');
+      playTone(587.33, 'triangle', 0.12, 0.16);
+
+      document.getElementById('student-buttons-grid').classList.add('hidden');
+      document.getElementById('student-waiting-answer').classList.remove('hidden');
+
+      const ansDocId = `${qIdx}_${playerId}`;
+      await setDoc(doc(db, 'artifacts', appId, 'public', 'data', `room_${roomPin}_answers`, ansDocId), {
+        questionIndex: qIdx,
+        playerId: playerId,
+        playerName: playerName,
+        selected: optionIdx,
+        answeredAt: Date.now()
+      });
+    };
+
+    function renderStudentResultCard() {
+      const me = playersMap[playerId];
+      if (!me) return;
+
+      const sorted = Object.values(playersMap).sort((a, b) => (b.score || 0) - (a.score || 0));
+      const rank = sorted.findIndex(p => p.id === playerId) + 1;
+
+      const card = document.getElementById('student-result-card');
+      const icon = document.getElementById('student-res-icon');
+      const title = document.getElementById('student-res-title');
+      const pts = document.getElementById('student-res-points');
+      const sub = document.getElementById('student-res-sub');
+
+      document.getElementById('student-total-score').textContent = (me.score || 0).toLocaleString('pt-BR');
+      document.getElementById('student-rank-pos').textContent = `${rank}º`;
+
+      if (roomData.phase === 'podium') {
+        card.className = 'rounded-3xl p-8 shadow-2xl border-4 border-yellow-300 bg-gradient-to-b from-[#46178f] to-[#25076b]';
+        icon.textContent = rank === 1 ? '👑' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : '🎓';
+        title.textContent = `${rank}º Lugar!`;
+        pts.textContent = `${(me.score || 0).toLocaleString('pt-BR')} pontos finais`;
+        sub.textContent = `Você acertou ${me.correctCount || 0} de ${QUESTIONS.length} questões!`;
+        if (rank <= 3) launchConfetti();
+        return;
+      }
+
+      if (me.lastCorrect) {
+        card.className = 'rounded-3xl p-8 shadow-2xl border-4 border-white/40 bg-[#26890c]';
+        icon.textContent = '🎉';
+        title.textContent = 'Correto!';
+        pts.textContent = `+${me.lastEarned || 0} pts`;
+        sub.textContent = (me.streak || 0) >= 2
+          ? `🔥 Sequência de ${me.streak} acertos! Você está em ${rank}º lugar!`
+          : `Mandou bem! Você está em ${rank}º lugar!`;
+      } else {
+        card.className = 'rounded-3xl p-8 shadow-2xl border-4 border-white/30 bg-[#e21b3c]';
+        icon.textContent = '💡';
+        title.textContent = 'Não foi dessa vez!';
+        pts.textContent = '+0 pts';
+        sub.textContent = `Continue firme! Você está em ${rank}º lugar.`;
+      }
+    }
+
+    // ==================== UTILITÁRIOS & LIMPEZA ====================
+    function cleanupListeners() {
+      if (unsubRoom) { unsubRoom(); unsubRoom = null; }
+      if (unsubPlayers) { unsubPlayers(); unsubPlayers = null; }
+      if (unsubAnswers) { unsubAnswers(); unsubAnswers = null; }
+      clearInterval(hostTimerInterval);
+      clearInterval(studentTimerInterval);
+    }
+
+    window.openExitModal = function () {
+      document.getElementById('exit-modal').classList.remove('hidden');
+    };
+
+    window.closeExitModal = function () {
+      document.getElementById('exit-modal').classList.add('hidden');
+    };
+
+    window.resetAllToHome = function () {
+      cleanupListeners();
+      window.closeExitModal();
+      stopConfetti();
+      sessionStorage.removeItem('quiz_active_pin');
+      sessionStorage.removeItem('quiz_active_name');
+      role = null;
+      roomPin = null;
+      roomData = null;
+      playersMap = {};
+      answersMap = {};
+      document.getElementById('host-review-box').classList.add('hidden');
+      showOnlyView('view-landing');
+    };
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    // ==================== CONFETES ====================
+    let confettiAnimId = null;
+    function launchConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#fde047', '#e21b3c', '#1368ce', '#26890c', '#ffffff', '#c084fc'];
+      const pieces = Array.from({ length: 130 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: Math.random() * 10 + 6,
+        h: Math.random() * 6 + 4,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vy: Math.random() * 3 + 2,
+        vx: Math.random() * 2 - 1,
+        angle: Math.random() * 360,
+        spin: Math.random() * 8 - 4
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.y += p.vy;
+          p.x += p.vx;
+          p.angle += p.spin;
+          if (p.y > canvas.height) {
+            p.y = -15;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(draw);
+      }
+      cancelAnimationFrame(confettiAnimId);
+      draw();
+    }
+
+    function stopConfetti() {
+      cancelAnimationFrame(confettiAnimId);
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+
+    // Reconexão automática do aluno caso atualize a página no celular
+    window.addEventListener('load', async () => {
+      const savedPin = sessionStorage.getItem('quiz_active_pin');
+      const savedName = sessionStorage.getItem('quiz_active_name');
+      if (savedPin && savedName) {
+        try {
+          await ensureAuth();
+          const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', savedPin));
+          if (snap.exists()) {
+            role = 'student';
+            roomPin = savedPin;
+            playerName = savedName;
+            playerId = sessionStorage.getItem(`quiz_pid_${roomPin}`) || currentUser.uid;
+            document.getElementById('student-lobby-name').textContent = playerName;
+            subscribeStudentListeners();
+          }
+        } catch (e) {}
+      }
+    });
+  </script>
+</body>
+</html>
