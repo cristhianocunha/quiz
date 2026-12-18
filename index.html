@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Quiz Ao Vivo</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- QR code da sala (qrcode-generator, MIT) -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
@@ -191,12 +193,12 @@
           Quiz Ao Vivo
         </h1>
         <p id="landing-topics" class="text-purple-200 font-semibold text-sm sm:text-lg mt-2">
-          O professor escolhe o quiz e projeta o PIN • os alunos respondem pelo celular
+          O admin escolhe o quiz e projeta o QR code • os participantes respondem pelo celular
         </p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-        <!-- Cartão Professor -->
+        <!-- Cartão Admin -->
         <button onclick="window.initHostSetup()"
           class="btn-3d bg-white text-gray-900 rounded-3xl p-7 sm:p-8 text-left shadow-2xl border-b-8 border-purple-200 hover:border-yellow-400 group transition">
           <div class="w-16 h-16 rounded-2xl bg-[#46178f] text-white flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-105 transition">
@@ -206,7 +208,7 @@
             Computador / Projetor
           </div>
           <h2 class="text-2xl sm:text-3xl font-black text-gray-900 mb-2">
-            Sou Professor
+            Sou Admin
           </h2>
           <p class="text-sm font-semibold text-gray-600 leading-relaxed">
             Crie uma sala ao vivo, gere o PIN de 6 dígitos para projetar na tela e controle o ritmo das perguntas e o pódio.
@@ -217,7 +219,7 @@
           </div>
         </button>
 
-        <!-- Cartão Aluno -->
+        <!-- Cartão Participante -->
         <button onclick="window.initStudentJoin()"
           class="btn-3d bg-white text-gray-900 rounded-3xl p-7 sm:p-8 text-left shadow-2xl border-b-8 border-purple-200 hover:border-green-400 group transition">
           <div class="w-16 h-16 rounded-2xl bg-[#26890c] text-white flex items-center justify-center text-3xl mb-5 shadow-lg group-hover:scale-105 transition">
@@ -227,10 +229,10 @@
             Celular / Smartphone
           </div>
           <h2 class="text-2xl sm:text-3xl font-black text-gray-900 mb-2">
-            Sou Aluno
+            Sou Participante
           </h2>
           <p class="text-sm font-semibold text-gray-600 leading-relaxed">
-            Digite o PIN projetado pelo professor, escolha seu apelido e responda rapidamente direto do seu celular!
+            Leia o QR code ou digite o PIN projetado pelo admin, escolha seu apelido e responda rapidamente direto do seu celular!
           </p>
           <div class="mt-6 inline-flex items-center gap-2 font-black text-sm text-[#26890c]">
             <span>Entrar com PIN</span>
@@ -242,7 +244,7 @@
 
     <!-- ========================================================================= -->
 
-    <!-- ==================== PROFESSOR: ESCOLHA DO QUIZ ==================== -->
+    <!-- ==================== ADMIN: ESCOLHA DO QUIZ ==================== -->
     <section id="host-choose" class="hidden w-full max-w-4xl animate-pop">
       <div class="text-center mb-6">
         <h2 class="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-md">Escolha o quiz</h2>
@@ -257,7 +259,7 @@
       </div>
     </section>
 
-    <!-- ====================== VISÃO DO PROFESSOR (HOST) ========================== -->
+    <!-- ====================== VISÃO DO ADMIN (HOST) ========================== -->
     <!-- ========================================================================= -->
 
     <!-- HOST 1: LOBBY DA SALA -->
@@ -279,6 +281,13 @@
               </button>
             </div>
             <p id="copy-feedback" class="text-xs font-bold text-green-600 mt-1 h-4"></p>
+          </div>
+
+          <!-- QR code: abre direto a tela de entrada com o PIN preenchido -->
+          <div id="host-qr-box" class="hidden flex flex-col items-center text-center">
+            <div id="host-qr" class="w-44 h-44 sm:w-52 sm:h-52 bg-white rounded-2xl border-4 border-[#46178f] p-1.5"></div>
+            <span class="mt-2 text-[11px] font-black uppercase tracking-wider text-[#46178f]">Aponte a câmera do celular</span>
+            <span id="host-join-url" class="text-[11px] font-bold text-gray-500 break-all max-w-[13rem]"></span>
           </div>
 
           <!-- Configuração de Tempo + Botão Iniciar -->
@@ -311,12 +320,12 @@
         </div>
       </div>
 
-      <!-- Lista de Alunos Conectados em Tempo Real -->
+      <!-- Lista de Participantes Conectados em Tempo Real -->
       <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-5 sm:p-6">
         <div class="flex items-center justify-between mb-4">
           <div class="flex items-center gap-2.5">
             <span class="text-2xl">👥</span>
-            <h3 class="text-lg sm:text-xl font-black">Alunos na Sala</h3>
+            <h3 class="text-lg sm:text-xl font-black">Participantes na Sala</h3>
           </div>
           <span id="host-player-count" class="bg-yellow-400 text-[#25076b] font-black px-4 py-1 rounded-full text-sm">
             0 conectados
@@ -326,7 +335,7 @@
         <div id="host-players-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 min-h-[120px]">
           <div class="col-span-full flex flex-col items-center justify-center py-8 text-purple-200 text-sm font-bold">
             <span class="text-3xl mb-2 animate-bounce">📱</span>
-            <span>Aguardando os alunos entrarem com o PIN acima...</span>
+            <span>Aguardando os participantes entrarem pelo QR code ou PIN...</span>
           </div>
         </div>
       </div>
@@ -359,7 +368,7 @@
             <span class="text-[9px] font-bold uppercase tracking-widest opacity-80">seg</span>
           </div>
 
-          <!-- Botão de ação do professor (Encerrar Tempo ou Ver Placar) -->
+          <!-- Botão de ação do admin (Encerrar Tempo ou Ver Placar) -->
           <button id="host-action-btn" onclick="window.handleHostRoundAction()"
             class="btn-3d btn-next px-5 py-3.5 rounded-2xl font-black text-xs sm:text-sm uppercase shadow-lg">
             Encerrar Tempo ⏭️
@@ -497,10 +506,10 @@
     </section>
 
     <!-- ========================================================================= -->
-    <!-- ======================= VISÃO DO ALUNO (CELULAR) ======================== -->
+    <!-- ======================= VISÃO DO PARTICIPANTE (CELULAR) ======================== -->
     <!-- ========================================================================= -->
 
-    <!-- ALUNO 1: FORMULÁRIO DE ENTRADA (PIN + APELIDO) -->
+    <!-- PARTICIPANTE 1: FORMULÁRIO DE ENTRADA (PIN + APELIDO) -->
     <section id="student-join" class="hidden w-full max-w-md animate-pop">
       <div class="bg-white text-gray-900 rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-white/40">
         <div class="text-center mb-6">
@@ -508,13 +517,21 @@
             📱
           </div>
           <h2 class="text-2xl sm:text-3xl font-black text-gray-900">Entrar no Quiz</h2>
-          <p class="text-xs sm:text-sm font-semibold text-gray-500 mt-1">
-            Digite o PIN exibido na tela do professor
+          <p id="join-subtitle" class="text-xs sm:text-sm font-semibold text-gray-500 mt-1">
+            Digite o PIN exibido na tela do admin
           </p>
         </div>
 
         <form onsubmit="window.submitStudentJoin(event)" class="space-y-4">
-          <div>
+          <div id="pin-locked" class="hidden flex items-center justify-between gap-3 bg-purple-50 border-2 border-purple-200 rounded-2xl px-4 py-3">
+            <div>
+              <div class="text-[11px] font-black uppercase tracking-wider text-gray-500">Sala</div>
+              <div id="pin-locked-value" class="text-2xl font-black tracking-[0.2em] text-[#25076b]"></div>
+            </div>
+            <button type="button" onclick="window.unlockPinField()" class="text-xs font-extrabold text-[#46178f] underline">trocar</button>
+          </div>
+
+          <div id="pin-field">
             <label class="block text-xs font-black uppercase tracking-wider text-gray-600 mb-1.5">
               PIN da Sala (6 dígitos)
             </label>
@@ -541,7 +558,7 @@
       </div>
     </section>
 
-    <!-- ALUNO 2: LOBBY DE ESPERA NO CELULAR -->
+    <!-- PARTICIPANTE 2: LOBBY DE ESPERA NO CELULAR -->
     <section id="student-lobby" class="hidden w-full max-w-md text-center animate-pop">
       <div class="bg-white/15 backdrop-blur-md border border-white/25 rounded-3xl p-8 shadow-2xl">
         <div class="w-20 h-20 rounded-full bg-green-400 text-[#160442] flex items-center justify-center text-4xl mx-auto mb-4 animate-bounce shadow-lg">
@@ -549,16 +566,16 @@
         </div>
         <h2 class="text-2xl sm:text-3xl font-black mb-2">Você está dentro!</h2>
         <p class="text-purple-200 font-bold text-sm sm:text-base mb-6">
-          Veja seu nome na tela do professor e aguarde o início da partida.
+          Veja seu nome na tela do admin e aguarde o início da partida.
         </p>
         <div class="bg-white text-gray-900 rounded-2xl p-4 shadow-lg">
           <div class="text-xs font-black uppercase text-gray-400">Seu Apelido</div>
-          <div id="student-lobby-name" class="text-2xl font-black text-[#46178f] mt-0.5">Aluno</div>
+          <div id="student-lobby-name" class="text-2xl font-black text-[#46178f] mt-0.5">Participante</div>
         </div>
       </div>
     </section>
 
-    <!-- ALUNO 3: CONTROLE DE RESPOSTA GIGANTE (4 FORMAS) -->
+    <!-- PARTICIPANTE 3: CONTROLE DE RESPOSTA GIGANTE (4 FORMAS) -->
     <section id="student-pad" class="hidden w-full max-w-lg flex flex-col gap-3 h-[78vh] animate-pop">
       <div class="flex items-center justify-between bg-black/30 px-4 py-2.5 rounded-2xl">
         <span id="student-q-indicator" class="font-black text-sm">Pergunta 1 / –</span>
@@ -605,12 +622,12 @@
         <div class="w-16 h-16 border-4 border-yellow-400 border-t-transparent rounded-full animate-spin mb-4"></div>
         <h3 class="text-2xl font-black mb-1">Resposta Enviada!</h3>
         <p class="text-purple-200 font-semibold text-sm">
-          Olhe para a tela do professor e aguarde o resultado...
+          Olhe para a tela do admin e aguarde o resultado...
         </p>
       </div>
     </section>
 
-    <!-- ALUNO 4: FEEDBACK DA RODADA / PLACAR / PÓDIO NO CELULAR -->
+    <!-- PARTICIPANTE 4: FEEDBACK DA RODADA / PLACAR / PÓDIO NO CELULAR -->
     <section id="student-result" class="hidden w-full max-w-md text-center animate-pop">
       <div id="student-result-card" class="rounded-3xl p-8 shadow-2xl border-4 border-white/30 bg-[#26890c]">
         <div id="student-res-icon" class="text-6xl mb-3">🎉</div>
@@ -667,7 +684,7 @@
       initializeApp, getAuth, signInAnonymously, signInWithCustomToken,
       getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
       onSnapshot, collection, getDocs, serverNow, onConnectionChange
-    } from "./assets/realtime.js?v=2";
+    } from "./assets/realtime.js?v=3";
 
     // ==================== QUIZZES (arquivos em quizzes/) ====================
     // Cada quiz é um JSON em quizzes/<id>.json; a lista fica em quizzes/index.json.
@@ -709,7 +726,7 @@
       document.getElementById('landing-title').textContent = quiz ? quiz.title : 'Quiz Ao Vivo';
       document.getElementById('landing-topics').textContent = quiz
         ? `${quiz.questions.length} Questões${quiz.topics ? ' • ' + quiz.topics : ''}`
-        : 'O professor escolhe o quiz e projeta o PIN • os alunos respondem pelo celular';
+        : 'O admin escolhe o quiz e projeta o QR code • os participantes respondem pelo celular';
       document.getElementById('header-badge').textContent = quiz ? (quiz.badge || 'QUIZ') : 'QUIZ';
       document.title = quiz ? `${quiz.title} — Quiz Ao Vivo` : 'Quiz Ao Vivo';
     }
@@ -831,7 +848,7 @@
       if (roomPin) document.getElementById('header-pin-text').textContent = roomPin;
     }
 
-    // ==================== FLUXO DO PROFESSOR (HOST) ====================
+    // ==================== FLUXO DO ADMIN (HOST) ====================
     window.initHostSetup = async function () {
       initAudio();
       await ensureAuth();
@@ -913,6 +930,7 @@
       });
 
       document.getElementById('host-pin-display').textContent = roomPin;
+      renderRoomQr();
       showOnlyView('host-lobby');
       subscribeHostListeners();
     };
@@ -935,8 +953,24 @@
       }
     };
 
+    function roomJoinUrl() {
+      return `${location.origin}${location.pathname}?pin=${roomPin}`;
+    }
+
+    function renderRoomQr() {
+      const box = document.getElementById('host-qr-box');
+      if (typeof window.qrcode !== 'function') { box.classList.add('hidden'); return; }
+      const url = roomJoinUrl();
+      const qr = window.qrcode(0, 'M');
+      qr.addData(url);
+      qr.make();
+      document.getElementById('host-qr').innerHTML = qr.createSvgTag({ cellSize: 6, margin: 1, scalable: true });
+      document.getElementById('host-join-url').textContent = url.replace(/^https?:\/\//, '');
+      box.classList.remove('hidden');
+    }
+
     window.copyRoomInfo = function () {
-      const textToCopy = `Entre no quiz "${currentQuiz.title}" em ${location.origin}${location.pathname} — PIN da Sala: ${roomPin}`;
+      const textToCopy = `Entre no quiz "${currentQuiz.title}": ${roomJoinUrl()} (PIN da Sala: ${roomPin})`;
       const tempInput = document.createElement('input');
       tempInput.value = textToCopy;
       document.body.appendChild(tempInput);
@@ -988,7 +1022,7 @@
         grid.innerHTML = `
           <div class="col-span-full flex flex-col items-center justify-center py-8 text-purple-200 text-sm font-bold">
             <span class="text-3xl mb-2 animate-bounce">📱</span>
-            <span>Aguardando os alunos entrarem com o PIN acima...</span>
+            <span>Aguardando os participantes entrarem pelo QR code ou PIN...</span>
           </div>`;
         return;
       }
@@ -1002,7 +1036,7 @@
             <span class="text-lg">🎓</span>
             <span class="truncate">${escapeHtml(p.name)}</span>
           </div>
-          <button onclick="window.kickPlayer('${p.id}')" title="Remover aluno" class="text-gray-400 hover:text-red-600 text-xs font-black ml-2">✕</button>
+          <button onclick="window.kickPlayer('${p.id}')" title="Remover participante" class="text-gray-400 hover:text-red-600 text-xs font-black ml-2">✕</button>
         `;
         grid.appendChild(card);
       });
@@ -1313,13 +1347,29 @@
       if (!box.classList.contains('hidden')) box.scrollIntoView({ behavior: 'smooth' });
     };
 
-    // ==================== FLUXO DO ALUNO (CELULAR) ====================
-    window.initStudentJoin = async function () {
+    // ==================== FLUXO DO PARTICIPANTE (CELULAR) ====================
+    window.initStudentJoin = async function (pin) {
       initAudio();
-      await ensureAuth();
       role = 'student';
       document.getElementById('join-error-msg').classList.add('hidden');
+      if (/^\d{6}$/.test(pin || '')) {
+        document.getElementById('input-room-pin').value = pin;
+        document.getElementById('pin-locked-value').textContent = pin;
+        document.getElementById('pin-locked').classList.remove('hidden');
+        document.getElementById('pin-field').classList.add('hidden');
+        document.getElementById('join-subtitle').textContent = 'Digite seu nome para entrar na sala';
+      } else {
+        window.unlockPinField();
+      }
       showOnlyView('student-join');
+      if (pin) document.getElementById('input-player-name').focus();
+      await ensureAuth();
+    };
+
+    window.unlockPinField = function () {
+      document.getElementById('pin-locked').classList.add('hidden');
+      document.getElementById('pin-field').classList.remove('hidden');
+      document.getElementById('join-subtitle').textContent = 'Digite o PIN exibido na tela do admin';
     };
 
     window.submitStudentJoin = async function (e) {
@@ -1349,8 +1399,9 @@
         await ensureAuth();
         const roomSnap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', pinInput));
         if (!roomSnap.exists()) {
-          errBox.textContent = 'Sala não encontrada! Confira o PIN na tela do professor.';
+          errBox.textContent = 'Sala não encontrada! Confira o PIN na tela do admin.';
           errBox.classList.remove('hidden');
+          window.unlockPinField();
           btn.disabled = false;
           btn.textContent = 'Entrar na Sala 🚀';
           return;
@@ -1377,6 +1428,9 @@
         }, { merge: true });
 
         document.getElementById('student-lobby-name').textContent = playerName;
+        const cleanUrl = new URL(location.href);
+        cleanUrl.searchParams.delete('pin');
+        history.replaceState(null, '', cleanUrl);
         playTone(659.25, 'triangle', 0.15, 0.15);
         subscribeStudentListeners();
       } catch (err) {
@@ -1400,7 +1454,7 @@
         }
         roomData = snap.data();
         renderStudentState();
-      }, (err) => console.error("Erro sala aluno:", err));
+      }, (err) => console.error("Erro sala participante:", err));
 
       const playersCol = collection(db, 'artifacts', appId, 'public', 'data', `room_${roomPin}_players`);
       unsubPlayers = onSnapshot(playersCol, (snap) => {
@@ -1409,7 +1463,7 @@
         if (roomData && (roomData.phase === 'reveal' || roomData.phase === 'leaderboard' || roomData.phase === 'podium')) {
           renderStudentResultCard();
         }
-      }, (err) => console.error("Erro jogadores aluno:", err));
+      }, (err) => console.error("Erro jogadores participante:", err));
     }
 
     function renderStudentState() {
@@ -1602,10 +1656,15 @@
       ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
-    // Reconexão automática do aluno caso atualize a página no celular
+    // Reconexão automática do participante caso atualize a página no celular
     window.addEventListener('load', async () => {
       const savedPin = sessionStorage.getItem('quiz_active_pin');
       const savedName = sessionStorage.getItem('quiz_active_name');
+      const qrPin = new URLSearchParams(location.search).get('pin');
+      if (qrPin && qrPin !== savedPin) {
+        window.initStudentJoin(qrPin);
+        return;
+      }
       if (savedPin && savedName) {
         try {
           await ensureAuth();

@@ -1,6 +1,6 @@
 # Quiz Ao Vivo — ADS
 
-Quiz multiplayer ao vivo (estilo game show): o professor cria a sala e projeta o PIN; os alunos entram pelo celular e respondem às 12 perguntas.
+Quiz multiplayer ao vivo (estilo game show): o admin cria a sala e projeta o QR code e o PIN; os participantes entram pelo celular e respondem às perguntas.
 
 Origem: HTML gerado no Canvas do Gemini (primeiro commit deste repositório, baixado em 2026-12-05). Lá o tempo real usava o Firebase do próprio Canvas, que não existe fora dele.
 
@@ -30,11 +30,11 @@ O compose não publica porta no host: o Traefik do Dokploy fala direto com o con
 php -S 127.0.0.1:8791   # http://127.0.0.1:8791/
 ```
 
-Abra em duas janelas (uma anônima): uma como professor, outra como aluno.
+Abra em duas janelas (uma anônima): uma como admin, outra como participante.
 
 ## Quizzes
 
-Cada quiz é um arquivo em `quizzes/`. O professor escolhe o quiz ao criar a sala, e os alunos recebem o quiz da sala automaticamente.
+Cada quiz é um arquivo em `quizzes/`. O admin escolhe o quiz ao criar a sala, e os participantes recebem o quiz da sala automaticamente.
 
 | Quiz | Arquivo | Link direto |
 |------|---------|-------------|
@@ -42,7 +42,11 @@ Cada quiz é um arquivo em `quizzes/`. O professor escolhe o quiz ao criar a sal
 | Curiosidades de Paris | `quizzes/paris.json` | `/?quiz=paris` |
 | Curiosidades de Roma | `quizzes/roma.json` | `/?quiz=roma` |
 
-O link direto pula a lista: "Sou Professor" já cria a sala com aquele quiz.
+O link direto pula a lista: "Sou Admin" já cria a sala com aquele quiz.
+
+## Entrar pelo QR code
+
+Na sala de espera, o admin vê um QR code ao lado do PIN. Ele abre `/?pin=<PIN>`: a tela de entrada já vem com a sala preenchida e só pede o nome. Se a sala não existir mais, o campo de PIN volta a aparecer. O QR é gerado no navegador pela biblioteca `qrcode-generator` (MIT), carregada do jsdelivr.
 
 ### Criar um quiz novo
 
