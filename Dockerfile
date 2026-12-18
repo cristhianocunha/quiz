@@ -10,6 +10,7 @@ COPY docker/apache.conf /etc/apache2/conf-enabled/zz-quiz.conf
 # Só os arquivos do jogo (veja .dockerignore).
 COPY --chown=root:root index.html api.php /var/www/html/
 COPY --chown=root:root assets/ /var/www/html/assets/
+COPY --chown=root:root quizzes/ /var/www/html/quizzes/
 
 # Salas ficam em /tmp/quiz-ao-vivo-data (efêmero; somem ao recriar o container).
 EXPOSE 80

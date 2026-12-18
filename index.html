@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Quiz Ao Vivo — Tecnologias para Produtividade Acadêmica (ADS)</title>
+  <title>Quiz Ao Vivo</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -152,7 +152,7 @@
   <header class="relative z-20 w-full px-4 sm:px-8 py-3 flex items-center justify-between bg-black/30 backdrop-blur-md border-b border-white/10">
     <div class="flex items-center gap-3">
       <div class="bg-white text-[#46178f] font-black px-3 py-1.5 rounded-xl text-sm sm:text-base tracking-tight shadow">
-        ADS • LIVE
+        <span id="header-badge">QUIZ</span> • LIVE
       </div>
       <div id="header-room-badge" class="hidden bg-yellow-400 text-[#25076b] font-black px-3 py-1 rounded-xl text-xs sm:text-sm tracking-wider">
         PIN: <span id="header-pin-text">------</span>
@@ -185,13 +185,13 @@
     <section id="view-landing" class="w-full max-w-4xl animate-pop">
       <div class="text-center mb-8">
         <div class="inline-block bg-yellow-400 text-[#25076b] font-black text-xs sm:text-sm px-4 py-1.5 rounded-full uppercase tracking-widest mb-3 shadow-lg">
-          Análise e Desenvolvimento de Sistemas • Multiplayer Ao Vivo
+          <span id="landing-kicker">Multiplayer Ao Vivo</span>
         </div>
-        <h1 class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight drop-shadow-md">
-          Tecnologias para Produtividade Acadêmica
+        <h1 id="landing-title" class="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-tight drop-shadow-md">
+          Quiz Ao Vivo
         </h1>
-        <p class="text-purple-200 font-semibold text-sm sm:text-lg mt-2">
-          12 Questões • Canva • Google Acadêmico • Google Apresentações • Integração • ABNT
+        <p id="landing-topics" class="text-purple-200 font-semibold text-sm sm:text-lg mt-2">
+          O professor escolhe o quiz e projeta o PIN • os alunos respondem pelo celular
         </p>
       </div>
 
@@ -241,6 +241,22 @@
     </section>
 
     <!-- ========================================================================= -->
+
+    <!-- ==================== PROFESSOR: ESCOLHA DO QUIZ ==================== -->
+    <section id="host-choose" class="hidden w-full max-w-4xl animate-pop">
+      <div class="text-center mb-6">
+        <h2 class="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-md">Escolha o quiz</h2>
+        <p class="text-purple-200 font-semibold text-sm sm:text-base mt-1">A sala é criada com o quiz que você escolher.</p>
+      </div>
+      <div id="quiz-choice-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <p id="quiz-choice-error" class="hidden text-center font-bold text-red-200 mt-4"></p>
+      <div class="text-center mt-6">
+        <button onclick="window.resetAllToHome()" class="bg-white/15 hover:bg-white/25 border border-white/20 px-5 py-2.5 rounded-xl transition text-sm font-extrabold">
+          ← Voltar
+        </button>
+      </div>
+    </section>
+
     <!-- ====================== VISÃO DO PROFESSOR (HOST) ========================== -->
     <!-- ========================================================================= -->
 
@@ -475,7 +491,7 @@
       </div>
 
       <div id="host-review-box" class="hidden bg-white text-gray-900 rounded-3xl p-6 shadow-2xl space-y-3">
-        <h3 class="text-xl font-black text-[#25076b] border-b pb-2">Gabarito Oficial — 12 Questões</h3>
+        <h3 class="text-xl font-black text-[#25076b] border-b pb-2">Gabarito Oficial — <span id="review-count">0</span> Questões</h3>
         <div id="host-review-list" class="space-y-3"></div>
       </div>
     </section>
@@ -641,7 +657,7 @@
 
   <!-- RODAPÉ -->
   <footer class="relative z-10 text-center py-2 text-[11px] font-semibold text-purple-200/70">
-    Quiz Multiplayer Ao Vivo • Análise e Desenvolvimento de Sistemas (ADS)
+    Quiz Multiplayer Ao Vivo
   </footer>
 
   <!-- ==================== FIREBASE & LÓGICA DO JOGO ==================== -->
@@ -651,155 +667,57 @@
       initializeApp, getAuth, signInAnonymously, signInWithCustomToken,
       getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
       onSnapshot, collection, getDocs, serverNow, onConnectionChange
-    } from "./assets/realtime.js?v=1";
+    } from "./assets/realtime.js?v=2";
 
-    // ==================== 12 QUESTÕES OFICIAIS DO DOCUMENTO ====================
-    const QUESTIONS = [
-      {
-        category: "CANVA",
-        question: "Qual é a principal finalidade do Canva?",
-        options: [
-          "Criar e editar materiais visuais.",
-          "Pesquisar artigos científicos.",
-          "Desenvolver códigos de programação.",
-          "Armazenar arquivos na nuvem."
-        ],
-        correct: 0,
-        explanation: "O Canva é uma plataforma de design gráfico online voltada à criação e edição de apresentações, infográficos e materiais visuais."
-      },
-      {
-        category: "CANVA",
-        question: "Ao utilizar um modelo pronto no Canva, o estudante pode:",
-        options: [
-          "Apenas visualizar o modelo.",
-          "Editar textos, imagens, cores e elementos.",
-          "Utilizá-lo somente como PDF.",
-          "Alterar apenas o título."
-        ],
-        correct: 1,
-        explanation: "Os templates prontos são personalizáveis: é possível alterar textos, cores, fotos, fontes e elementos gráficos."
-      },
-      {
-        category: "GOOGLE ACADÊMICO",
-        question: "Para que serve o Google Acadêmico?",
-        options: [
-          "Criar apresentações profissionais.",
-          "Pesquisar artigos científicos, livros, teses e outros materiais acadêmicos.",
-          "Editar fotografias.",
-          "Criar documentos de texto."
-        ],
-        correct: 1,
-        explanation: "O Google Acadêmico indexa artigos científicos, livros, dissertações e teses de fontes acadêmicas confiáveis."
-      },
-      {
-        category: "GOOGLE ACADÊMICO",
-        question: "Qual pesquisa seria mais adequada para encontrar estudos sobre inteligência artificial na educação?",
-        options: [
-          "Inteligência artificial educação artigos científicos.",
-          "Fotos de computadores modernos.",
-          "Melhores aplicativos de celular.",
-          "Como montar um computador."
-        ],
-        correct: 0,
-        explanation: "Termos objetivos e acadêmicos direcionam a busca para produções científicas relevantes sobre o tema."
-      },
-      {
-        category: "GOOGLE ACADÊMICO",
-        question: "Ao encontrar um artigo no Google Acadêmico, o que devemos observar antes de utilizá-lo?",
-        options: [
-          "Somente o tamanho do arquivo.",
-          "A quantidade de imagens.",
-          "A relevância, autoria, publicação e data do estudo.",
-          "A cor da página."
-        ],
-        correct: 2,
-        explanation: "Verificar autoria, periódico/evento, atualidade e relevância assegura qualidade científica às referências."
-      },
-      {
-        category: "GOOGLE ACADÊMICO",
-        question: "O recurso 'Citado por' permite:",
-        options: [
-          "Visualizar trabalhos que citaram determinada publicação.",
-          "Baixar automaticamente todos os artigos.",
-          "Editar o conteúdo do artigo.",
-          "Enviar o artigo por e-mail."
-        ],
-        correct: 0,
-        explanation: "O link 'Citado por' mostra publicações posteriores que referenciaram aquele estudo, revelando sua repercussão."
-      },
-      {
-        category: "GOOGLE APRESENTAÇÕES",
-        question: "Qual é a principal finalidade do Google Apresentações?",
-        options: [
-          "Criar planilhas financeiras.",
-          "Produzir apresentações organizadas em slides.",
-          "Pesquisar artigos científicos.",
-          "Editar vídeos profissionais."
-        ],
-        correct: 1,
-        explanation: "O Google Apresentações é uma ferramenta colaborativa em nuvem criada para montar e exibir apresentações em slides."
-      },
-      {
-        category: "GOOGLE APRESENTAÇÕES",
-        question: "Em uma apresentação acadêmica, qual é a melhor prática?",
-        options: [
-          "Colocar todo o texto do trabalho nos slides.",
-          "Utilizar fontes pequenas para caber mais conteúdo.",
-          "Organizar ideias em tópicos curtos e utilizar elementos visuais.",
-          "Utilizar muitas animações em todos os slides."
-        ],
-        correct: 2,
-        explanation: "Slides claros usam tópicos objetivos e recursos visuais como apoio à fala, sem sobrecarregar a leitura."
-      },
-      {
-        category: "GOOGLE APRESENTAÇÕES",
-        question: "Para adicionar uma imagem a um slide, o estudante deve:",
-        options: [
-          "Utilizar a opção de inserir imagem.",
-          "Excluir o slide e criar outro.",
-          "Abrir o Google Acadêmico.",
-          "Alterar o nome do arquivo."
-        ],
-        correct: 0,
-        explanation: "Basta usar o menu 'Inserir > Imagem' para adicionar figuras do computador, Google Drive ou web."
-      },
-      {
-        category: "INTEGRAÇÃO",
-        question: "Um estudante precisa pesquisar artigos sobre segurança da informação, criar slides e apresentar os resultados. Qual sequência de ferramentas faz mais sentido?",
-        options: [
-          "Canva, Google Acadêmico e calculadora.",
-          "Google Acadêmico, Google Apresentações ou Canva.",
-          "Google Apresentações, editor de fotos e Canva.",
-          "Canva, Google Documentos e calculadora."
-        ],
-        correct: 1,
-        explanation: "Primeiro pesquisa-se o referencial no Google Acadêmico e depois produz-se os slides no Google Apresentações ou Canva."
-      },
-      {
-        category: "INTEGRAÇÃO",
-        question: "Qual das alternativas apresenta uma atitude adequada no uso das ferramentas digitais?",
-        options: [
-          "Copiando trabalhos sem indicar as fontes.",
-          "Utilizar imagens e textos sem verificar sua origem.",
-          "Compartilhar arquivos sem conferir as permissões.",
-          "Produzir conteúdo próprio, verificar fontes e respeitar direitos autorais."
-        ],
-        correct: 3,
-        explanation: "A integridade acadêmica exige produção autoral, checagem de fontes e respeito aos direitos autorais."
-      },
-      {
-        category: "NORMAS ABNT",
-        question: "Qual a formatação básica segundo a ABNT?",
-        options: [
-          "Arial 10; simples; recuo 1 cm.",
-          "Arial ou Times 12; 1,5; recuo 1,25 cm.",
-          "Arial 14; duplo; sem recuo.",
-          "Times 10; simples; recuo 2 cm."
-        ],
-        correct: 1,
-        explanation: "A norma ABNT NBR 14724 define fonte Arial ou Times New Roman tamanho 12, espaçamento 1,5 e recuo de 1,25 cm."
-      }
-    ];
+    // ==================== QUIZZES (arquivos em quizzes/) ====================
+    // Cada quiz é um JSON em quizzes/<id>.json; a lista fica em quizzes/index.json.
+    const DEFAULT_QUIZ_ID = 'ads-produtividade';
+    let QUESTIONS = [];
+    let currentQuiz = null;
+    const quizCache = {};
+    const urlQuizId = new URLSearchParams(location.search).get('quiz');
+
+    function validQuizId(id) {
+      return typeof id === 'string' && /^[a-z0-9-]{1,60}$/.test(id);
+    }
+
+    async function fetchQuiz(id) {
+      if (!validQuizId(id)) throw new Error('Quiz inválido');
+      if (quizCache[id]) return quizCache[id];
+      const res = await fetch(`quizzes/${id}.json`, { cache: 'no-cache' });
+      if (!res.ok) throw new Error(`Quiz "${id}" não encontrado`);
+      const quiz = await res.json();
+      if (!Array.isArray(quiz.questions) || quiz.questions.length === 0) throw new Error('Quiz sem perguntas');
+      quiz.id = id;
+      quizCache[id] = quiz;
+      return quiz;
+    }
+
+    async function loadQuiz(id) {
+      const quiz = await fetchQuiz(id || DEFAULT_QUIZ_ID);
+      currentQuiz = quiz;
+      QUESTIONS = quiz.questions;
+      document.title = `${quiz.title} — Quiz Ao Vivo`;
+      document.getElementById('header-badge').textContent = quiz.badge || 'QUIZ';
+      document.getElementById('review-count').textContent = QUESTIONS.length;
+      return quiz;
+    }
+
+    function showLandingInfo(quiz) {
+      document.getElementById('landing-kicker').textContent = quiz
+        ? `${quiz.subtitle || 'Quiz'} • Multiplayer Ao Vivo` : 'Multiplayer Ao Vivo';
+      document.getElementById('landing-title').textContent = quiz ? quiz.title : 'Quiz Ao Vivo';
+      document.getElementById('landing-topics').textContent = quiz
+        ? `${quiz.questions.length} Questões${quiz.topics ? ' • ' + quiz.topics : ''}`
+        : 'O professor escolhe o quiz e projeta o PIN • os alunos respondem pelo celular';
+      document.getElementById('header-badge').textContent = quiz ? (quiz.badge || 'QUIZ') : 'QUIZ';
+      document.title = quiz ? `${quiz.title} — Quiz Ao Vivo` : 'Quiz Ao Vivo';
+    }
+
+    // Link direto (?quiz=paris): a tela inicial já mostra o quiz escolhido.
+    if (urlQuizId) {
+      fetchQuiz(urlQuizId).then(showLandingInfo).catch(err => console.error(err));
+    }
 
     // ==================== INICIALIZAÇÃO FIREBASE ====================
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'quiz-ads-live';
@@ -898,7 +816,7 @@
 
     // ==================== CONTROLE DE TELAS ====================
     const ALL_VIEWS = [
-      'view-landing',
+      'view-landing', 'host-choose',
       'host-lobby', 'host-game', 'host-leaderboard', 'host-podium',
       'student-join', 'student-lobby', 'student-pad', 'student-result'
     ];
@@ -907,7 +825,7 @@
       ALL_VIEWS.forEach(id => document.getElementById(id).classList.add('hidden'));
       document.getElementById(viewId).classList.remove('hidden');
 
-      const inRoom = viewId !== 'view-landing' && viewId !== 'student-join';
+      const inRoom = !['view-landing', 'student-join', 'host-choose'].includes(viewId);
       document.getElementById('btn-exit-room').classList.toggle('hidden', !inRoom);
       document.getElementById('header-room-badge').classList.toggle('hidden', !roomPin);
       if (roomPin) document.getElementById('header-pin-text').textContent = roomPin;
@@ -919,6 +837,58 @@
       await ensureAuth();
       if (!currentUser) return;
 
+      if (urlQuizId) {
+        try {
+          await window.createHostRoom(urlQuizId);
+          return;
+        } catch (err) {
+          console.error(err); // quiz do link não existe: cai na lista
+        }
+      }
+      await showQuizChooser();
+    };
+
+    async function showQuizChooser() {
+      const list = document.getElementById('quiz-choice-list');
+      const errBox = document.getElementById('quiz-choice-error');
+      errBox.classList.add('hidden');
+      list.innerHTML = '<div class="col-span-full text-center font-bold text-purple-200">Carregando quizzes...</div>';
+      showOnlyView('host-choose');
+      try {
+        const res = await fetch('quizzes/index.json', { cache: 'no-cache' });
+        const ids = (await res.json()).filter(validQuizId);
+        const quizzes = (await Promise.all(ids.map(id => fetchQuiz(id).catch(() => null)))).filter(Boolean);
+        list.innerHTML = '';
+        quizzes.forEach(quiz => {
+          const card = document.createElement('button');
+          card.className = 'btn-3d bg-white text-gray-900 rounded-3xl p-6 text-left shadow-2xl border-b-8 border-purple-200 hover:border-yellow-400 transition';
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-3 mb-3">
+              <span class="bg-[#46178f] text-white font-black px-3 py-1 rounded-xl text-xs tracking-wider">${escapeHtml(quiz.badge || 'QUIZ')}</span>
+              <span class="text-xs font-black text-gray-500">${quiz.questions.length} perguntas</span>
+            </div>
+            <h3 class="text-xl sm:text-2xl font-black text-gray-900 leading-tight">${escapeHtml(quiz.title)}</h3>
+            <p class="text-sm font-semibold text-gray-600 mt-1">${escapeHtml(quiz.subtitle || '')}</p>
+            <p class="text-xs font-bold text-purple-700 mt-3">${escapeHtml(quiz.topics || '')}</p>
+            <div class="mt-4 font-black text-sm text-[#46178f]">Criar sala com este quiz ➔</div>`;
+          card.onclick = () => window.createHostRoom(quiz.id).catch(err => {
+            console.error(err);
+            errBox.textContent = 'Não foi possível criar a sala. Tente de novo.';
+            errBox.classList.remove('hidden');
+          });
+          list.appendChild(card);
+        });
+        if (quizzes.length === 0) throw new Error('nenhum quiz');
+      } catch (err) {
+        console.error(err);
+        list.innerHTML = '';
+        errBox.textContent = 'Não foi possível carregar a lista de quizzes.';
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    window.createHostRoom = async function (quizId) {
+      await loadQuiz(quizId);
       role = 'host';
       // Gera PIN único de 6 dígitos
       let generatedPin = '';
@@ -933,6 +903,7 @@
       const roomRef = doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin);
       await setDoc(roomRef, {
         pin: roomPin,
+        quizId: currentQuiz.id,
         hostUid: currentUser.uid,
         phase: 'lobby',
         questionIndex: 0,
@@ -965,7 +936,7 @@
     };
 
     window.copyRoomInfo = function () {
-      const textToCopy = `Entre no Quiz ADS! PIN da Sala: ${roomPin}`;
+      const textToCopy = `Entre no quiz "${currentQuiz.title}" em ${location.origin}${location.pathname} — PIN da Sala: ${roomPin}`;
       const tempInput = document.createElement('input');
       tempInput.value = textToCopy;
       document.body.appendChild(tempInput);
@@ -1384,6 +1355,7 @@
           btn.textContent = 'Entrar na Sala 🚀';
           return;
         }
+        await loadQuiz(roomSnap.data().quizId);
 
         roomPin = pinInput;
         playerName = nameInput;
@@ -1569,6 +1541,7 @@
       playersMap = {};
       answersMap = {};
       document.getElementById('host-review-box').classList.add('hidden');
+      showLandingInfo(urlQuizId && quizCache[urlQuizId] ? quizCache[urlQuizId] : null);
       showOnlyView('view-landing');
     };
 
@@ -1638,6 +1611,7 @@
           await ensureAuth();
           const snap = await getDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', savedPin));
           if (snap.exists()) {
+            await loadQuiz(snap.data().quizId);
             role = 'student';
             roomPin = savedPin;
             playerName = savedName;

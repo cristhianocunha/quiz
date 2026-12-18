@@ -1,0 +1,153 @@
+{
+  "id": "ads-produtividade",
+  "badge": "ADS",
+  "title": "Tecnologias para Produtividade Acadêmica",
+  "subtitle": "Análise e Desenvolvimento de Sistemas",
+  "topics": "Canva • Google Acadêmico • Google Apresentações • Integração • ABNT",
+  "questions": [
+    {
+      "category": "CANVA",
+      "question": "Qual é a principal finalidade do Canva?",
+      "options": [
+        "Criar e editar materiais visuais.",
+        "Pesquisar artigos científicos.",
+        "Desenvolver códigos de programação.",
+        "Armazenar arquivos na nuvem."
+      ],
+      "correct": 0,
+      "explanation": "O Canva é uma plataforma de design gráfico online voltada à criação e edição de apresentações, infográficos e materiais visuais."
+    },
+    {
+      "category": "CANVA",
+      "question": "Ao utilizar um modelo pronto no Canva, o estudante pode:",
+      "options": [
+        "Apenas visualizar o modelo.",
+        "Editar textos, imagens, cores e elementos.",
+        "Utilizá-lo somente como PDF.",
+        "Alterar apenas o título."
+      ],
+      "correct": 1,
+      "explanation": "Os templates prontos são personalizáveis: é possível alterar textos, cores, fotos, fontes e elementos gráficos."
+    },
+    {
+      "category": "GOOGLE ACADÊMICO",
+      "question": "Para que serve o Google Acadêmico?",
+      "options": [
+        "Criar apresentações profissionais.",
+        "Pesquisar artigos científicos, livros, teses e outros materiais acadêmicos.",
+        "Editar fotografias.",
+        "Criar documentos de texto."
+      ],
+      "correct": 1,
+      "explanation": "O Google Acadêmico indexa artigos científicos, livros, dissertações e teses de fontes acadêmicas confiáveis."
+    },
+    {
+      "category": "GOOGLE ACADÊMICO",
+      "question": "Qual pesquisa seria mais adequada para encontrar estudos sobre inteligência artificial na educação?",
+      "options": [
+        "Inteligência artificial educação artigos científicos.",
+        "Fotos de computadores modernos.",
+        "Melhores aplicativos de celular.",
+        "Como montar um computador."
+      ],
+      "correct": 0,
+      "explanation": "Termos objetivos e acadêmicos direcionam a busca para produções científicas relevantes sobre o tema."
+    },
+    {
+      "category": "GOOGLE ACADÊMICO",
+      "question": "Ao encontrar um artigo no Google Acadêmico, o que devemos observar antes de utilizá-lo?",
+      "options": [
+        "Somente o tamanho do arquivo.",
+        "A quantidade de imagens.",
+        "A relevância, autoria, publicação e data do estudo.",
+        "A cor da página."
+      ],
+      "correct": 2,
+      "explanation": "Verificar autoria, periódico/evento, atualidade e relevância assegura qualidade científica às referências."
+    },
+    {
+      "category": "GOOGLE ACADÊMICO",
+      "question": "O recurso 'Citado por' permite:",
+      "options": [
+        "Visualizar trabalhos que citaram determinada publicação.",
+        "Baixar automaticamente todos os artigos.",
+        "Editar o conteúdo do artigo.",
+        "Enviar o artigo por e-mail."
+      ],
+      "correct": 0,
+      "explanation": "O link 'Citado por' mostra publicações posteriores que referenciaram aquele estudo, revelando sua repercussão."
+    },
+    {
+      "category": "GOOGLE APRESENTAÇÕES",
+      "question": "Qual é a principal finalidade do Google Apresentações?",
+      "options": [
+        "Criar planilhas financeiras.",
+        "Produzir apresentações organizadas em slides.",
+        "Pesquisar artigos científicos.",
+        "Editar vídeos profissionais."
+      ],
+      "correct": 1,
+      "explanation": "O Google Apresentações é uma ferramenta colaborativa em nuvem criada para montar e exibir apresentações em slides."
+    },
+    {
+      "category": "GOOGLE APRESENTAÇÕES",
+      "question": "Em uma apresentação acadêmica, qual é a melhor prática?",
+      "options": [
+        "Colocar todo o texto do trabalho nos slides.",
+        "Utilizar fontes pequenas para caber mais conteúdo.",
+        "Organizar ideias em tópicos curtos e utilizar elementos visuais.",
+        "Utilizar muitas animações em todos os slides."
+      ],
+      "correct": 2,
+      "explanation": "Slides claros usam tópicos objetivos e recursos visuais como apoio à fala, sem sobrecarregar a leitura."
+    },
+    {
+      "category": "GOOGLE APRESENTAÇÕES",
+      "question": "Para adicionar uma imagem a um slide, o estudante deve:",
+      "options": [
+        "Utilizar a opção de inserir imagem.",
+        "Excluir o slide e criar outro.",
+        "Abrir o Google Acadêmico.",
+        "Alterar o nome do arquivo."
+      ],
+      "correct": 0,
+      "explanation": "Basta usar o menu 'Inserir > Imagem' para adicionar figuras do computador, Google Drive ou web."
+    },
+    {
+      "category": "INTEGRAÇÃO",
+      "question": "Um estudante precisa pesquisar artigos sobre segurança da informação, criar slides e apresentar os resultados. Qual sequência de ferramentas faz mais sentido?",
+      "options": [
+        "Canva, Google Acadêmico e calculadora.",
+        "Google Acadêmico, Google Apresentações ou Canva.",
+        "Google Apresentações, editor de fotos e Canva.",
+        "Canva, Google Documentos e calculadora."
+      ],
+      "correct": 1,
+      "explanation": "Primeiro pesquisa-se o referencial no Google Acadêmico e depois produz-se os slides no Google Apresentações ou Canva."
+    },
+    {
+      "category": "INTEGRAÇÃO",
+      "question": "Qual das alternativas apresenta uma atitude adequada no uso das ferramentas digitais?",
+      "options": [
+        "Copiando trabalhos sem indicar as fontes.",
+        "Utilizar imagens e textos sem verificar sua origem.",
+        "Compartilhar arquivos sem conferir as permissões.",
+        "Produzir conteúdo próprio, verificar fontes e respeitar direitos autorais."
+      ],
+      "correct": 3,
+      "explanation": "A integridade acadêmica exige produção autoral, checagem de fontes e respeito aos direitos autorais."
+    },
+    {
+      "category": "NORMAS ABNT",
+      "question": "Qual a formatação básica segundo a ABNT?",
+      "options": [
+        "Arial 10; simples; recuo 1 cm.",
+        "Arial ou Times 12; 1,5; recuo 1,25 cm.",
+        "Arial 14; duplo; sem recuo.",
+        "Times 10; simples; recuo 2 cm."
+      ],
+      "correct": 1,
+      "explanation": "A norma ABNT NBR 14724 define fonte Arial ou Times New Roman tamanho 12, espaçamento 1,5 e recuo de 1,25 cm."
+    }
+  ]
+}

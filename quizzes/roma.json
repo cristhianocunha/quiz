@@ -1,0 +1,124 @@
+{
+  "id": "roma",
+  "badge": "ROMA",
+  "title": "Curiosidades de Roma",
+  "subtitle": "Monumentos e história da Cidade Eterna",
+  "topics": "Fontana di Trevi • Panteão • Coliseu • Vaticano • Aventino • Via Appia",
+  "questions": [
+    {
+      "category": "FONTANA DI TREVI",
+      "question": "Segundo a tradição da Fontana di Trevi, como o turista deve jogar a moeda na água para garantir que voltará a Roma?",
+      "options": [
+        "Com a mão esquerda por cima do ombro esquerdo",
+        "De frente para a fonte, usando as duas mãos",
+        "De costas para a fonte, com a mão direita por cima do ombro esquerdo",
+        "Com a mão direita por cima do ombro direito"
+      ],
+      "correct": 2,
+      "explanation": "A tradição manda jogar a moeda de costas para a fonte, com a mão direita por cima do ombro esquerdo."
+    },
+    {
+      "category": "PANTEÃO",
+      "question": "O Panteão de Roma tem uma abertura circular no teto (o óculo, de cerca de 9 metros) sem vidro. O que acontece lá dentro quando chove?",
+      "options": [
+        "Uma cobertura metálica antiga desliza e fecha o teto",
+        "A chuva entra normalmente, e o piso de mármore levemente inclinado tem furos de drenagem para escoar a água",
+        "A pressão do ar dentro do prédio impede que a chuva entre",
+        "O piso é coberto por tapetes especiais antes da chuva começar"
+      ],
+      "correct": 1,
+      "explanation": "O óculo fica sempre aberto: a chuva cai lá dentro e escoa por pequenos furos no piso de mármore, que é levemente inclinado."
+    },
+    {
+      "category": "COLISEU",
+      "question": "Na Antiguidade, o Coliseu se chamava oficialmente Anfiteatro Flaviano. Por que ele ficou conhecido como \"Coliseu\" (Colosseo)?",
+      "options": [
+        "Por causa de uma estátua gigante (o Colosso de Nero) que ficava bem ao lado dele",
+        "Porque era o único estádio coberto da Europa",
+        "Em homenagem a um famoso gladiador chamado Colosseo",
+        "Porque suas colunas eram as mais finas de Roma"
+      ],
+      "correct": 0,
+      "explanation": "O nome vem do Colosso de Nero, uma enorme estátua de bronze que ficava ao lado do anfiteatro."
+    },
+    {
+      "category": "VATICANO",
+      "question": "Qual país independente fica inteiramente cercado pela cidade de Roma, sendo o menor país do mundo em área e população?",
+      "options": ["San Marino", "Mônaco", "Malta", "Cidade do Vaticano"],
+      "correct": 3,
+      "explanation": "A Cidade do Vaticano, com menos de meio quilômetro quadrado, é o menor país do mundo e fica toda dentro de Roma."
+    },
+    {
+      "category": "BOCCA DELLA VERITÀ",
+      "question": "Na igreja de Santa Maria in Cosmedin fica a famosa Bocca della Verità (\"Boca da Verdade\"), um grande disco de pedra onde os turistas colocam a mão. O que diz a lenda medieval?",
+      "options": [
+        "Quem tocar nela encontra o amor verdadeiro em Roma",
+        "Quem contar uma mentira com a mão dentro da boca tem a mão mordida",
+        "Ela prevê quantos anos a pessoa vai viver",
+        "Apenas cidadãos nascidos em Roma podem tocá-la"
+      ],
+      "correct": 1,
+      "explanation": "Segundo a lenda medieval, a Boca da Verdade morde a mão de quem mente com a mão dentro dela."
+    },
+    {
+      "category": "MONTE AVENTINO",
+      "question": "No Monte Aventino, turistas fazem fila para espiar pelo famoso buraco da fechadura (Buco della Serratura) de um portão da Ordem de Malta. O que se vê perfeitamente alinhado lá dentro?",
+      "options": [
+        "A Fontana di Trevi iluminada",
+        "O centro da arena do Coliseu",
+        "A cúpula da Basílica de São Pedro emoldurada por um corredor de árvores",
+        "As ruínas do Circo Máximo"
+      ],
+      "correct": 2,
+      "explanation": "Pelo buraco da fechadura, a cúpula de São Pedro aparece no fim de um corredor de árvores do jardim."
+    },
+    {
+      "category": "LARGO DI TORRE ARGENTINA",
+      "question": "Além de abrigar as ruínas onde Júlio César foi assassinado, pelo que o sítio arqueológico de Largo di Torre Argentina também é muito famoso?",
+      "options": [
+        "Por ter uma piscina termal romana ainda em funcionamento",
+        "Por ser a maior feira de antiguidades da Itália",
+        "Por guardar a carruagem original de Augusto",
+        "Por abrigar um famoso santuário de gatos que vivem livremente entre as ruínas"
+      ],
+      "correct": 3,
+      "explanation": "Entre as ruínas funciona um santuário que cuida de gatos de rua, que vivem soltos no sítio arqueológico."
+    },
+    {
+      "category": "NASONI",
+      "question": "Pelas ruas de Roma existem centenas de pequenas fontes de ferro chamadas nasoni (\"narigões\"), que jorram água continuamente. Que água sai delas?",
+      "options": [
+        "Água potável, gratuita e própria para beber, ligada à rede da cidade",
+        "Água mineral imprópria para consumo humano",
+        "Água usada apenas para limpar calçadas",
+        "Água reservada exclusivamente para animais"
+      ],
+      "correct": 0,
+      "explanation": "Os nasoni são ligados à rede de água de Roma: a água é potável e gratuita."
+    },
+    {
+      "category": "PIAZZA DI SPAGNA",
+      "question": "A famosa escadaria de 135 degraus fica na Piazza di Spagna (\"Praça da Espanha\"). Por que ela tem esse nome no centro de Roma?",
+      "options": [
+        "Foi construída por arquitetos espanhóis no século XX",
+        "Porque lá fica a Embaixada da Espanha junto à Santa Sé desde o século XVII",
+        "Porque era o antigo ponto de partida de navios para a Espanha",
+        "Em homenagem a um filme espanhol gravado na escadaria"
+      ],
+      "correct": 1,
+      "explanation": "A praça leva o nome da Embaixada da Espanha junto à Santa Sé, instalada ali no século XVII."
+    },
+    {
+      "category": "VIA APPIA ANTICA",
+      "question": "Chamada pelos antigos romanos de Regina Viarum (\"Rainha das Estradas\"), qual é a principal curiosidade da Via Appia Antica?",
+      "options": [
+        "Foi construída inteiramente em túneis subterrâneos",
+        "Era exclusiva para corridas de bigas dentro do Coliseu",
+        "É uma das estradas romanas mais antigas, com trechos originais de pedra com mais de 2.300 anos",
+        "Foi construída sobre trilhos de ferro na Idade Média"
+      ],
+      "correct": 2,
+      "explanation": "Iniciada em 312 a.C., a Via Appia ainda conserva trechos com o calçamento de pedra original."
+    }
+  ]
+}

@@ -32,6 +32,22 @@ php -S 127.0.0.1:8791   # http://127.0.0.1:8791/
 
 Abra em duas janelas (uma anônima): uma como professor, outra como aluno.
 
-## Editar perguntas
+## Quizzes
 
-Elas ficam no array `QUESTIONS` em `index.html` (campo `correct` = índice da alternativa certa, começando em 0).
+Cada quiz é um arquivo em `quizzes/`. O professor escolhe o quiz ao criar a sala, e os alunos recebem o quiz da sala automaticamente.
+
+| Quiz | Arquivo | Link direto |
+|------|---------|-------------|
+| Tecnologias para Produtividade Acadêmica (ADS) | `quizzes/ads-produtividade.json` | `/?quiz=ads-produtividade` |
+| Curiosidades de Paris | `quizzes/paris.json` | `/?quiz=paris` |
+| Curiosidades de Roma | `quizzes/roma.json` | `/?quiz=roma` |
+
+O link direto pula a lista: "Sou Professor" já cria a sala com aquele quiz.
+
+### Criar um quiz novo
+
+1. Copie um arquivo existente para `quizzes/<id>.json`. O `<id>` usa só letras minúsculas, números e hífen.
+2. Preencha `id`, `badge` (selo curto no topo), `title`, `subtitle`, `topics` e as `questions`.
+3. Em cada pergunta: `category`, `question`, `options` (4 alternativas), `correct` (índice da certa: 0 = A, 1 = B, 2 = C, 3 = D) e `explanation` (aparece depois da resposta).
+4. Acrescente o `<id>` em `quizzes/index.json` (a ordem dali é a ordem da lista).
+5. Commit, push e redeploy no Dokploy.
