@@ -7,18 +7,18 @@
   "questions": [
     {
       "category": "TORRE EIFFEL",
-      "question": "Por causa da dilatação térmica do ferro no calor, a Torre Eiffel pode \"crescer\" cerca de quantos centímetros durante o verão?",
+      "question": "Por causa do calor no verão, a Torre Eiffel pode \"crescer\" cerca de quantos centímetros?",
       "options": ["2 cm", "15 cm", "50 cm", "1 metro"],
       "correct": 1,
       "explanation": "O ferro se dilata com o calor: nos dias quentes de verão a torre pode ficar cerca de 15 cm mais alta."
     },
     {
       "category": "LOUVRE",
-      "question": "Antes de se tornar um dos museus mais famosos do mundo, para que o Palácio do Louvre foi construído originalmente no século XII?",
+      "question": "Antes de virar museu, para que o Palácio do Louvre foi construído no século XII?",
       "options": [
-        "Uma fortaleza medieval (que depois virou residência real)",
+        "Uma fortaleza medieval",
         "Uma catedral gótica",
-        "Um mercado coberto de especiarias",
+        "Um mercado de especiarias",
         "Uma biblioteca pública"
       ],
       "correct": 0,
@@ -26,61 +26,61 @@
     },
     {
       "category": "PONT NEUF",
-      "question": "Apesar de Pont Neuf significar literalmente \"Ponte Nova\", qual é a grande ironia histórica dessa ponte?",
+      "question": "Embora \"Pont Neuf\" signifique \"Ponte Nova\", qual é a ironia dessa ponte de Paris?",
       "options": [
-        "Ela nunca foi aberta para pedestres",
-        "Foi destruída logo após a inauguração",
+        "Nunca foi aberta para pedestres",
+        "Caiu logo após a inauguração",
         "É a ponte mais estreita da Europa",
-        "É a ponte mais antiga ainda de pé sobre o rio Sena em Paris"
+        "É a ponte mais antiga ainda de pé em Paris"
       ],
       "correct": 3,
       "explanation": "Concluída em 1607, a \"Ponte Nova\" é hoje a ponte mais antiga ainda de pé sobre o Sena em Paris."
     },
     {
       "category": "NOTRE-DAME",
-      "question": "Em qual ilha no meio do rio Sena está localizada a famosa Catedral de Notre-Dame?",
+      "question": "Em qual ilha do rio Sena está localizada a Catedral de Notre-Dame?",
       "options": ["Île Saint-Louis", "Île aux Cygnes", "Île de la Cité", "Île Seguin"],
       "correct": 2,
       "explanation": "A Île de la Cité é o berço histórico de Paris e abriga a Catedral de Notre-Dame."
     },
     {
       "category": "CHAMPS-ÉLYSÉES",
-      "question": "Ao caminhar até a extremidade oeste da Avenue des Champs-Élysées (na Place Charles de Gaulle), qual monumento fica bem no centro da rotatória?",
+      "question": "Na ponta oeste da Champs-Élysées (Place Charles de Gaulle), qual monumento fica no centro?",
       "options": ["O Panteão", "O Arco do Triunfo", "O Obelisco de Luxor", "A Ópera Garnier"],
       "correct": 1,
       "explanation": "O Arco do Triunfo, encomendado por Napoleão em 1806, fica no centro da Place Charles de Gaulle."
     },
     {
       "category": "SACRÉ-CŒUR",
-      "question": "Por que a Basílica de Sacré-Cœur, em Montmartre, mantém sua aparência branca mesmo exposta à chuva e à poluição?",
+      "question": "Por que a Basílica de Sacré-Cœur, em Montmartre, continua branca mesmo com chuva e poluição?",
       "options": [
-        "É construída com uma pedra calcária (travertino de Château-Landon) que libera calcita quando chove",
-        "Recebe uma nova camada de tinta branca todos os anos",
-        "É revestida de mármore branco polido importado da Itália",
-        "Possui cobertura de vidro fosco sobre a fachada"
+        "Sua pedra calcária libera calcita na chuva",
+        "Recebe pintura branca nova todos os anos",
+        "É revestida com mármore italiano polido",
+        "Tem cobertura de vidro fosco na fachada"
       ],
       "correct": 0,
       "explanation": "O travertino de Château-Landon libera calcita com a água da chuva, o que mantém a basílica sempre branca."
     },
     {
       "category": "ESTÁTUA DA LIBERDADE",
-      "question": "Paris também tem uma réplica em bronze da Estátua da Liberdade na Île aux Cygnes, perto da Torre Eiffel. Para qual direção ela está voltada?",
+      "question": "Para qual direção aponta a réplica da Estátua da Liberdade na Île aux Cygnes, em Paris?",
       "options": [
-        "Para o leste, olhando para a Catedral de Notre-Dame",
-        "Para o norte, apontando para Montmartre",
-        "Para o sul, em direção a Marselha",
-        "Para o oeste, olhando em direção a Nova York"
+        "Para o leste, rumo a Notre-Dame",
+        "Para o norte, rumo a Montmartre",
+        "Para o sul, rumo a Marselha",
+        "Para o oeste, rumo a Nova York"
       ],
       "correct": 3,
       "explanation": "A réplica olha para o oeste, na direção da estátua original, em Nova York."
     },
     {
       "category": "CATACUMBAS",
-      "question": "As famosas Catacumbas de Paris abrigam milhões de ossadas em túneis subterrâneos. O que eram esses túneis originalmente?",
+      "question": "O que eram originalmente os túneis subterrâneos onde hoje ficam as Catacumbas de Paris?",
       "options": [
-        "Abrigos construídos na Primeira Guerra Mundial",
-        "Linhas desativadas do primeiro metrô de Paris",
-        "Antigas pedreiras subterrâneas de calcário usadas para construir a cidade",
+        "Abrigos da Primeira Guerra Mundial",
+        "Linhas desativadas do primeiro metrô",
+        "Antigas pedreiras subterrâneas de calcário",
         "Aquedutos abandonados da Idade Média"
       ],
       "correct": 2,
@@ -88,23 +88,23 @@
     },
     {
       "category": "POINT ZÉRO",
-      "question": "Na praça em frente à Catedral de Notre-Dame há uma placa de bronze no chão chamada Point Zéro. Qual é a função dela?",
+      "question": "Para que serve a placa de bronze \"Point Zéro\" no chão em frente a Notre-Dame?",
       "options": [
-        "É o marco oficial a partir do qual são medidas as distâncias das rodovias da França que partem de Paris",
-        "Indica o ponto exato onde Paris foi fundada pelos romanos",
-        "Marca o nível máximo atingido pela maior enchente do Sena",
-        "Sinaliza a entrada principal da cripta da catedral"
+        "Medir as distâncias das rodovias da França",
+        "Marcar onde Paris foi fundada pelos romanos",
+        "Indicar o nível da maior enchente do Sena",
+        "Sinalizar a entrada secreta das catacumbas"
       ],
       "correct": 0,
       "explanation": "O Point Zéro é o marco zero das estradas francesas: as distâncias a partir de Paris são medidas dali."
     },
     {
       "category": "RIO SENA",
-      "question": "Em guias turísticos de Paris, sempre se fala em Rive Droite (Margem Direita) e Rive Gauche (Margem Esquerda). Como se define qual é a direita e qual é a esquerda?",
+      "question": "Como se define o que é Margem Direita (Rive Droite) e Margem Esquerda (Rive Gauche) do Sena?",
       "options": [
-        "Olhando do sul para o norte no mapa da cidade",
-        "Olhando no sentido em que a água do rio Sena corre",
-        "Olhando a partir do topo da Torre Eiffel para o Louvre",
+        "Olhando do sul para o norte no mapa",
+        "Olhando no sentido em que o rio corre",
+        "Olhando da Torre Eiffel para o Louvre",
         "Seguindo o lado onde o sol nasce"
       ],
       "correct": 1,

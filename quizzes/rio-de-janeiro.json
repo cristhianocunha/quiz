@@ -7,67 +7,67 @@
   "questions": [
     {
       "category": "CRISTO REDENTOR",
-      "question": "Por que o revestimento externo do Cristo Redentor, no alto do Corcovado, é feito com milhões de pequenos triângulos de pedra-sabão?",
+      "question": "Por que o Cristo Redentor é revestido com milhões de triângulos de pedra-sabão?",
       "options": [
-        "Para refletir a luz do sol e iluminar a estátua à noite",
-        "Porque a pedra-sabão resiste bem à chuva, às variações de temperatura e não racha facilmente",
-        "Porque foi o único material encontrado no próprio Morro do Corcovado",
-        "Para tornar a estátua mais leve que uma estrutura de madeira"
+        "Para refletir a luz solar à noite",
+        "Porque resiste bem à chuva e ao calor",
+        "Porque veio do próprio Corcovado",
+        "Para deixar a estátua mais leve"
       ],
       "correct": 1,
       "explanation": "A pedra-sabão (esteatito) é durável, impermeável e resiste bem às mudanças bruscas de temperatura e à erosão no alto do morro."
     },
     {
       "category": "PÃO DE AÇÚCAR",
-      "question": "Inaugurado em 1912, o Bondinho do Pão de Açúcar foi um marco da engenharia. Qual é o seu grande feito histórico?",
+      "question": "Inaugurado em 1912, qual foi o feito histórico do Bondinho do Pão de Açúcar?",
       "options": [
-        "Foi o primeiro teleférico do Brasil e o terceiro instalado no mundo",
-        "Foi o teleférico mais alto do planeta até os anos 2000",
-        "Foi o primeiro transporte aéreo movido a energia solar",
-        "Foi construído originalmente para transportar café até o porto"
+        "Primeiro teleférico do Brasil e 3º do mundo",
+        "Mais alto do planeta até os anos 2000",
+        "Primeiro do mundo movido a energia solar",
+        "Criado para descer sacas de café ao porto"
       ],
       "correct": 0,
       "explanation": "O teleférico do Pão de Açúcar entrou em operação em 1912 (ligando a Praia Vermelha ao Morro da Urca) como o primeiro do Brasil e o terceiro do mundo."
     },
     {
       "category": "ESCADARIA SELARÓN",
-      "question": "A colorida Escadaria Selarón, entre a Lapa e Santa Teresa, tem mais de 2.000 azulejos de dezenas de países. Como essa obra começou nos anos 1990?",
+      "question": "Como começou a famosa Escadaria Selarón, entre a Lapa e Santa Teresa, nos anos 1990?",
       "options": [
-        "Foi encomendada pela prefeitura para a Copa de 1994",
-        "Surgiu como projeto de estudantes de arquitetura da UFRJ",
-        "O artista chileno Jorge Selarón começou a reformar os degraus quebrados em frente à sua casa por conta própria",
-        "Foi um presente da França no aniversário do Rio"
+        "Encomenda da prefeitura para a Copa de 94",
+        "Projeto de estudantes de arte da UFRJ",
+        "O artista reformou a escada em frente à sua casa",
+        "Presente da França no aniversário do Rio"
       ],
       "correct": 2,
       "explanation": "Jorge Selarón morava ali e começou a revestir os degraus degradados com azulejos como homenagem ao povo brasileiro — e turistas do mundo todo passaram a enviar azulejos de seus países."
     },
     {
       "category": "FLORESTA DA TIJUCA",
-      "question": "O Parque Nacional da Tijuca, que corta a cidade do Rio de Janeiro, guarda uma curiosidade surpreendente sobre sua história no século XIX. Qual é?",
+      "question": "Qual curiosidade marca a história da Floresta da Tijuca no século XIX?",
       "options": [
-        "Nunca sofreu qualquer corte de árvores desde o século XVI",
-        "É a única floresta do Brasil sem animais silvestres",
-        "Foi criada em laboratório apenas nos anos 1970",
-        "Grande parte dela foi replantada manualmente no século XIX para proteger os mananciais de água da cidade"
+        "Nunca perdeu árvores desde o século XVI",
+        "É a única floresta urbana sem fauna nativa",
+        "Foi plantada apenas na década de 1970",
+        "Foi replantada à mão para proteger a água do Rio"
       ],
       "correct": 3,
       "explanation": "Após o desmatamento para plantações de café e carvão, Dom Pedro II ordenou o reflorestamento a partir de 1861, com mais de 100 mil mudas plantadas para recuperar as fontes de água do Rio."
     },
     {
       "category": "COPACABANA",
-      "question": "O famoso calçadão em ondas pretas e brancas da Praia de Copacabana é feito com pedras portuguesas. De onde veio originalmente esse desenho?",
+      "question": "De onde veio originalmente o desenho em ondas pretas e brancas do calçadão de Copacabana?",
       "options": [
-        "Foi inspirado no encontro das águas dos rios em Manaus",
-        "Vem da Praça do Rossio, em Lisboa, e foi adaptado por Burle Marx na orla",
-        "Foi copiado da orla de Miami nos anos 1950",
-        "Representa a silhueta da Serra dos Órgãos vista do mar"
+        "Do encontro das águas dos rios em Manaus",
+        "Da Praça do Rossio, em Lisboa",
+        "Da orla de Miami nos anos 1950",
+        "Do contorno da Serra dos Órgãos"
       ],
       "correct": 1,
       "explanation": "O desenho de ondas veio das calçadas de Lisboa (Praça do Rossio) e mais tarde foi remodelado por Roberto Burle Marx ao longo da Avenida Atlântica."
     },
     {
       "category": "MARACANÃ",
-      "question": "Na inauguração para a Copa de 1950, o Maracanã recebeu um dos maiores públicos da história do futebol. Qual era o nome oficial do estádio naquela época?",
+      "question": "Qual era o nome oficial do Maracanã quando foi inaugurado para a Copa de 1950?",
       "options": [
         "Estádio Municipal do Rio de Janeiro",
         "Estádio Jornalista Mário Filho",
@@ -79,31 +79,31 @@
     },
     {
       "category": "ARCOS DA LAPA",
-      "question": "Hoje os famosos Arcos da Lapa servem de passagem para o tradicional bonde de Santa Teresa. Mas qual era a função original da estrutura construída no século XVIII?",
+      "question": "Antes de virar passagem para o bonde de Santa Teresa, qual era a função dos Arcos da Lapa?",
       "options": [
-        "Muralha de defesa contra invasões francesas",
-        "Ponte ferroviária para trens a vapor",
-        "Aqueduto para levar água do rio Carioca ao centro da cidade",
-        "Viaduto exclusivo para carruagens da corte portuguesa"
+        "Muralha contra invasões francesas",
+        "Ponte para trens de carga a vapor",
+        "Aqueduto para levar água ao centro",
+        "Viaduto exclusivo de carruagens reais"
       ],
       "correct": 2,
       "explanation": "Concluído em 1750 como Aqueduto da Carioca, o monumento levava água potável para chafarizes do centro; só em 1896 virou viaduto para o bonde de Santa Teresa."
     },
     {
       "category": "REAL GABINETE",
-      "question": "Localizado no centro do Rio, o Real Gabinete Português de Leitura chama atenção pelas estantes gigantescas de madeira entalhada. Pelo que ele se destaca no mundo todo?",
+      "question": "Por que o Real Gabinete Português de Leitura, no centro do Rio, é famoso no mundo todo?",
       "options": [
-        "Por ser o prédio mais alto do centro histórico",
-        "Por abrigar o maior acervo de obras em língua portuguesa fora de Portugal e estar entre as bibliotecas mais bonitas do mundo",
-        "Por funcionar 24 horas exclusivamente como café literário",
-        "Por ter sido a primeira residência oficial de Tiradentes"
+        "É o prédio mais alto do centro histórico",
+        "Tem o maior acervo lusófono fora de Portugal",
+        "Funciona 24 horas como café literário",
+        "Foi a residência oficial de Tiradentes"
       ],
       "correct": 1,
       "explanation": "Inaugurado em 1887 em estilo neomanuelino, possui mais de 350 mil volumes — o maior acervo de literatura portuguesa fora de Portugal — e aparece com frequência em listas das bibliotecas mais belas do mundo."
     },
     {
       "category": "IPANEMA",
-      "question": "Em Ipanema, existe um bar famoso (antigo Bar Veloso) que virou ponto turístico mundial por ter inspirado uma das músicas brasileiras mais gravadas da história. Que música é essa?",
+      "question": "Qual clássico da bossa nova foi inspirado no antigo Bar Veloso, em Ipanema?",
       "options": [
         "Aquarela do Brasil",
         "Chega de Saudade",
@@ -115,12 +115,12 @@
     },
     {
       "category": "JARDIM BOTÂNICO",
-      "question": "No Jardim Botânico do Rio de Janeiro, a famosa alameda de palmeiras-imperiais tem uma origem curiosa ligada à família real. Quem plantou a primeira muda em 1809?",
+      "question": "Quem plantou em 1809 a primeira palmeira-imperial (Palma Mater) do Jardim Botânico do Rio?",
       "options": [
-        "Dom João VI, dando origem à famosa Palma Mater",
-        "Santos Dumont, como presente ao parque",
-        "Tom Jobim, na inauguração do orquidário",
-        "Oscar Niemeyer, durante a reforma de 1950"
+        "Dom João VI",
+        "Santos Dumont",
+        "Tom Jobim",
+        "Oscar Niemeyer"
       ],
       "correct": 0,
       "explanation": "Dom João VI plantou pessoalmente em 1809 a chamada Palma Mater; todas as primeiras palmeiras-imperiais do parque e de boa parte do país descenderam das sementes dela."
