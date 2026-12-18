@@ -15,54 +15,19 @@ Origem: HTML gerado no Canvas do Gemini (primeiro commit deste repositório, bai
 
 Docker com Compose. Sem banco de dados e sem build de front-end. Também roda em qualquer PHP 8.1+ com Apache ou Nginx, na raiz de um domínio ou numa subpasta.
 
-## Deploy na VPS (quiz.cristhianocunha.top)
+## Deploy na VPS (Dokploy) — quiz.cristhianocunha.top
 
-```bash
-git clone git@github.com:cristhianocunha/quiz.git ~/quiz && cd ~/quiz
-cp .env.example .env          # opcional: troca porta/endereço
-docker compose up -d --build  # escuta em 127.0.0.1:8090
-```
+1. No DNS, registro A `quiz` → IP da VPS.
+2. No Dokploy, crie um serviço **Docker Compose** apontando para este repositório (branch `main`).
+3. Em **Domains**: Host `quiz.cristhianocunha.top`, Path `/`, **Container Port `80`**, HTTPS ligado (Let's Encrypt).
+4. Deploy. Depois de cada push, faça redeploy (ou ligue o deploy automático pelo webhook do GitHub).
 
-Atualizar depois de um push:
-
-```bash
-cd ~/quiz && git pull && docker compose up -d --build
-```
-
-O container só escuta em `127.0.0.1:8090`. O servidor web da VPS (com HTTPS) encaminha o subdomínio para lá. Exemplo com Nginx:
-
-```nginx
-server {
-    server_name quiz.cristhianocunha.top;
-    location / {
-        proxy_pass http://127.0.0.1:8090;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-Proto $scheme;
-    }
-}
-```
-
-Exemplo com Apache (`a2enmod proxy proxy_http`):
-
-```apache
-<VirtualHost *:80>
-    ServerName quiz.cristhianocunha.top
-    ProxyPreserveHost On
-    ProxyPass        / http://127.0.0.1:8090/
-    ProxyPassReverse / http://127.0.0.1:8090/
-</VirtualHost>
-```
-
-HTTPS: `certbot --nginx -d quiz.cristhianocunha.top` (ou `--apache`). Antes, crie no DNS um registro A `quiz` → IP da VPS.
-
-O container roda somente leitura. As salas ficam em memória (`/tmp`, tmpfs) e somem quando ele é recriado, então não atualize durante uma aula.
+O compose não publica porta no host: o Traefik do Dokploy fala direto com o container. O container roda somente leitura. As salas ficam em memória (`/tmp`, tmpfs) e somem a cada redeploy, então não atualize durante uma aula.
 
 ## Rodar localmente
 
 ```bash
-docker compose up -d --build   # http://127.0.0.1:8090/
-# ou, sem Docker:
-php -S 127.0.0.1:8791
+php -S 127.0.0.1:8791   # http://127.0.0.1:8791/
 ```
 
 Abra em duas janelas (uma anônima): uma como professor, outra como aluno.
