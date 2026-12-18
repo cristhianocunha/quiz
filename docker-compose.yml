@@ -1,0 +1,20 @@
+services:
+  quiz:
+    build: .
+    image: quiz-ao-vivo:latest
+    container_name: quiz-ao-vivo
+    restart: unless-stopped
+    # Por padrão só escuta em 127.0.0.1: o proxy da VPS (com HTTPS) encaminha
+    # quiz.cristhianocunha.top para cá. Mude QUIZ_BIND/QUIZ_PORT no arquivo .env.
+    ports:
+      - "${QUIZ_BIND:-127.0.0.1}:${QUIZ_PORT:-8090}:80"
+    read_only: true
+    tmpfs:
+      - /tmp:size=32m,mode=1777
+      - /var/run/apache2
+      - /var/lock/apache2
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"

@@ -646,12 +646,12 @@
 
   <!-- ==================== FIREBASE & LÓGICA DO JOGO ==================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    // Tempo real pelo servidor próprio (api.php), no lugar do Firebase do Canvas do Gemini.
     import {
+      initializeApp, getAuth, signInAnonymously, signInWithCustomToken,
       getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
-      onSnapshot, collection, getDocs
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+      onSnapshot, collection, getDocs, serverNow, onConnectionChange
+    } from "./assets/realtime.js?v=1";
 
     // ==================== 12 QUESTÕES OFICIAIS DO DOCUMENTO ====================
     const QUESTIONS = [
@@ -803,8 +803,7 @@
 
     // ==================== INICIALIZAÇÃO FIREBASE ====================
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'quiz-ads-live';
-    const firebaseConfig = JSON.parse(__firebase_config);
-    const app = initializeApp(firebaseConfig);
+    const app = initializeApp({ endpoint: 'api.php' });
     const auth = getAuth(app);
     const db = getFirestore(app);
 
@@ -827,6 +826,11 @@
     let studentTimerInterval = null;
     let isRevealing = false;
     let soundEnabled = true;
+
+    onConnectionChange((isOnline) => {
+      if (!currentUser) return;
+      document.getElementById('conn-status').textContent = isOnline ? '🟢 Online' : '🔴 Reconectando...';
+    });
 
     async function ensureAuth() {
       if (currentUser) return currentUser;
@@ -934,7 +938,7 @@
         questionIndex: 0,
         timeLimit: hostTimeSetting,
         questionStartTime: 0,
-        createdAt: Date.now()
+        createdAt: serverNow()
       });
 
       document.getElementById('host-pin-display').textContent = roomPin;
@@ -1068,7 +1072,7 @@
       await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin), {
         phase: 'question',
         questionIndex: 0,
-        questionStartTime: Date.now()
+        questionStartTime: serverNow()
       });
     };
 
@@ -1156,7 +1160,7 @@
       circle.classList.remove('timer-urgent');
 
       const updateTick = () => {
-        const elapsed = (Date.now() - roomData.questionStartTime) / 1000;
+        const elapsed = (serverNow() - roomData.questionStartTime) / 1000;
         const left = Math.max(0, Math.ceil(roomData.timeLimit - elapsed));
         valEl.textContent = left;
 
@@ -1266,7 +1270,7 @@
         await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin), {
           phase: 'question',
           questionIndex: nextIdx,
-          questionStartTime: Date.now()
+          questionStartTime: serverNow()
         });
       } else {
         await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'rooms', roomPin), {
@@ -1397,7 +1401,7 @@
           lastEarned: 0,
           lastCorrect: false,
           lastQuestionIndex: -1,
-          joinedAt: Date.now()
+          joinedAt: serverNow()
         }, { merge: true });
 
         document.getElementById('student-lobby-name').textContent = playerName;
@@ -1462,7 +1466,7 @@
       clearInterval(studentTimerInterval);
       const timerEl = document.getElementById('student-pad-timer');
       const tick = () => {
-        const elapsed = (Date.now() - roomData.questionStartTime) / 1000;
+        const elapsed = (serverNow() - roomData.questionStartTime) / 1000;
         const left = Math.max(0, Math.ceil(roomData.timeLimit - elapsed));
         timerEl.textContent = `${left}s`;
         if (left <= 0) clearInterval(studentTimerInterval);
@@ -1489,7 +1493,7 @@
         playerId: playerId,
         playerName: playerName,
         selected: optionIdx,
-        answeredAt: Date.now()
+        answeredAt: serverNow()
       });
     };
 
