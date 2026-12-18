@@ -338,7 +338,7 @@
       <div class="flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-2.5">
           <span id="host-q-num" class="bg-white text-[#25076b] font-black px-4 py-1.5 rounded-xl text-sm sm:text-base shadow">
-            1 / 12
+            1 / –
           </span>
           <span id="host-q-cat" class="bg-purple-900/80 border border-white/20 text-purple-100 font-extrabold px-4 py-1.5 rounded-xl text-xs sm:text-sm uppercase tracking-wider">
             CANVA
@@ -561,7 +561,7 @@
     <!-- ALUNO 3: CONTROLE DE RESPOSTA GIGANTE (4 FORMAS) -->
     <section id="student-pad" class="hidden w-full max-w-lg flex flex-col gap-3 h-[78vh] animate-pop">
       <div class="flex items-center justify-between bg-black/30 px-4 py-2.5 rounded-2xl">
-        <span id="student-q-indicator" class="font-black text-sm">Pergunta 1 / 12</span>
+        <span id="student-q-indicator" class="font-black text-sm">Pergunta 1 / –</span>
         <span id="student-pad-timer" class="bg-yellow-400 text-[#25076b] font-black px-3 py-0.5 rounded-full text-sm">20s</span>
       </div>
 
@@ -1287,7 +1287,7 @@
         div.className = 'flex items-center justify-between bg-white/10 px-4 py-2.5 rounded-xl text-sm font-bold';
         div.innerHTML = `
           <span>${idx + 1}º • ${escapeHtml(p.name)}</span>
-          <span class="text-yellow-300 font-black">${(p.score || 0).toLocaleString('pt-BR')} pts (${p.correctCount || 0}/12)</span>
+          <span class="text-yellow-300 font-black">${(p.score || 0).toLocaleString('pt-BR')} pts (${p.correctCount || 0}/${QUESTIONS.length})</span>
         `;
         fullRank.appendChild(div);
       });
