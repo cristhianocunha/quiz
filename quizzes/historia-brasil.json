@@ -1,0 +1,104 @@
+{
+  "id": "historia-brasil",
+  "badge": "HISTÓRIA DO BRASIL",
+  "title": "Curiosidades da História do Brasil",
+  "subtitle": "Fatos pouco conhecidos que marcaram o país",
+  "topics": "Colônia • Império • Independência • República • Capitais • Símbolos",
+  "questions": [
+    {
+      "category": "CAPITAIS DO BRASIL",
+      "question": "Quantas capitais oficiais o Brasil já teve desde o período colonial?",
+      "options": [
+        "Duas capitais",
+        "Três capitais",
+        "Quatro capitais",
+        "Cinco capitais"
+      ],
+      "correct": 1,
+      "explanation": "Foram três: Salvador (1549–1763), Rio de Janeiro (1763–1960) e Brasília (desde 1960)."
+    },
+    {
+      "category": "FAMÍLIA REAL (1808)",
+      "question": "Em 1808, qual cidade virou a capital de todo o Império Português?",
+      "options": ["Salvador", "Recife", "Rio de Janeiro", "Ouro Preto"],
+      "correct": 2,
+      "explanation": "Fugindo das tropas de Napoleão, a corte portuguesa mudou-se para o Rio de Janeiro — única vez que uma colônia virou capital de um império europeu."
+    },
+    {
+      "category": "DESCOBRIMENTO (1500)",
+      "question": "Qual foi o primeiro nome dado pelos portugueses à terra em 1500?",
+      "options": [
+        "Ilha de Vera Cruz",
+        "Terra do Ouro",
+        "República do Pau-Brasil",
+        "Província do Atlântico"
+      ],
+      "correct": 0,
+      "explanation": "Inicialmente acharam que se tratava de uma ilha e a chamaram de Ilha de Vera Cruz; depois vieram Terra de Santa Cruz e Brasil."
+    },
+    {
+      "category": "IPIRANGA (1822)",
+      "question": "No dia do Grito do Ipiranga (1822), qual animal Dom Pedro montava?",
+      "options": [
+        "Um cavalo branco",
+        "Uma égua árabe",
+        "Um boi carreiro",
+        "Uma mula baia"
+      ],
+      "correct": 3,
+      "explanation": "Relatos históricos apontam que Dom Pedro viajava de mula, e não em um cavalo branco como no famoso quadro de Pedro Américo."
+    },
+    {
+      "category": "CONSTITUIÇÕES",
+      "question": "Qual Constituição foi a mais duradoura da história do Brasil?",
+      "options": [
+        "Constituição de 1824",
+        "Constituição de 1891",
+        "Constituição de 1946",
+        "Constituição de 1988"
+      ],
+      "correct": 0,
+      "explanation": "Outorgada no Império, a Constituição de 1824 vigorou por cerca de 65 anos, até a Proclamação da República em 1889."
+    },
+    {
+      "category": "GUERRA DA LAGOSTA",
+      "question": "A curiosa \"Guerra da Lagosta\" (1961–1963) envolveu o Brasil e qual país?",
+      "options": ["Espanha", "Portugal", "França", "Inglaterra"],
+      "correct": 2,
+      "explanation": "O impasse diplomático com a França girou em torno da pesca de lagostas no Nordeste — e ficou famoso pela discussão se lagostas \"andam ou nadam\"."
+    },
+    {
+      "category": "BANDEIRA (1889)",
+      "question": "Em 1889, a bandeira provisória de 4 dias foi inspirada em qual país?",
+      "options": ["França", "Estados Unidos", "Argentina", "Portugal"],
+      "correct": 1,
+      "explanation": "Logo após a Proclamação da República, o Brasil usou por 4 dias uma bandeira listrada inspirada na dos EUA, antes da atual."
+    },
+    {
+      "category": "TORDESILHAS",
+      "question": "Quantos anos antes de 1500 foi assinado o Tratado de Tordesilhas?",
+      "options": [
+        "2 anos antes",
+        "20 anos antes",
+        "6 anos antes",
+        "50 anos antes"
+      ],
+      "correct": 2,
+      "explanation": "O Tratado de Tordesilhas foi assinado em 1494, dividindo terras entre Portugal e Espanha seis anos antes da chegada de Cabral."
+    },
+    {
+      "category": "AVIAÇÃO (1906)",
+      "question": "Em qual cidade Santos Dumont fez o voo público do 14-Bis em 1906?",
+      "options": ["Rio de Janeiro", "Lisboa", "Londres", "Paris"],
+      "correct": 3,
+      "explanation": "Em 23 de outubro de 1906, Santos Dumont decolou com o 14-Bis no campo de Bagatelle, em Paris."
+    },
+    {
+      "category": "DIREITOS POLÍTICOS",
+      "question": "Em que ano as mulheres conquistaram o direito ao voto no Brasil?",
+      "options": ["1889", "1932", "1945", "1964"],
+      "correct": 1,
+      "explanation": "O Código Eleitoral de 1932 garantiu o voto feminino no Brasil — mais de uma década antes da França e da Itália."
+    }
+  ]
+}

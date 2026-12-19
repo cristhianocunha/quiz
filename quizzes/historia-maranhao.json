@@ -1,0 +1,109 @@
+{
+  "id": "historia-maranhao",
+  "badge": "MARANHÃO",
+  "title": "História do Maranhão",
+  "subtitle": "Fundações, invasões, revoltas e curiosidades maranhenses",
+  "topics": "França Equinocial • São Luís • Balaiada • Alcântara • Independência",
+  "questions": [
+    {
+      "category": "SÃO LUÍS (1612)",
+      "question": "Qual país europeu fundou a cidade de São Luís em 1612?",
+      "options": ["Portugal", "França", "Holanda", "Espanha"],
+      "correct": 1,
+      "explanation": "São Luís é a única capital brasileira fundada por franceses, durante a tentativa colonial da França Equinocial."
+    },
+    {
+      "category": "ORIGEM DO NOME",
+      "question": "Em homenagem a qual rei a capital São Luís recebeu seu nome?",
+      "options": [
+        "Luís XIII da França",
+        "Dom João VI de Portugal",
+        "Filipe II da Espanha",
+        "Dom Sebastião"
+      ],
+      "correct": 0,
+      "explanation": "Os franceses nomearam a vila em homenagem ao jovem rei Luís XIII da França (e ao santo rei Luís IX)."
+    },
+    {
+      "category": "GUAXENDUBA (1614)",
+      "question": "Qual batalha de 1614 marcou o início da expulsão dos franceses?",
+      "options": [
+        "Batalha dos Guararapes",
+        "Batalha de Jenipapo",
+        "Batalha de Guaxenduba",
+        "Batalha do Riachuelo"
+      ],
+      "correct": 2,
+      "explanation": "Na Batalha de Guaxenduba, forças luso-brasileiras e aliados indígenas derrotaram os franceses em novembro de 1614."
+    },
+    {
+      "category": "SÉCULO XVII",
+      "question": "Entre 1641 e 1644, São Luís também foi ocupada por qual potência?",
+      "options": ["Inglaterra", "Espanha", "Dinamarca", "Holanda"],
+      "correct": 3,
+      "explanation": "Após os franceses, os holandeses ocuparam São Luís por pouco mais de dois anos, até serem expulsos em 1644."
+    },
+    {
+      "category": "ESTADO DO MARANHÃO",
+      "question": "Em 1621, o Estado do Maranhão respondia diretamente a qual cidade?",
+      "options": ["Salvador", "Lisboa", "Rio de Janeiro", "Recife"],
+      "correct": 1,
+      "explanation": "Naquele ano a Coroa dividiu a colônia em dois estados separados: o Estado do Maranhão se reportava direto a Lisboa."
+    },
+    {
+      "category": "REVOLTA DE BECKMAN",
+      "question": "A Revolta de Beckman (1684) protestou contra qual medida colonial?",
+      "options": [
+        "Abertura dos portos",
+        "Fim da monarquia",
+        "Monopólio comercial",
+        "Cobrança do quinto"
+      ],
+      "correct": 2,
+      "explanation": "Os irmãos Beckman lideraram a revolta contra o monopólio da Companhia de Comércio do Maranhão e restrições locais."
+    },
+    {
+      "category": "BALAIADA",
+      "question": "De onde surgiu o nome da Revolta da Balaiada (1838–1841)?",
+      "options": [
+        "Do apelido de um cesteiro",
+        "De um rio maranhense",
+        "De uma batalha em Caxias",
+        "De um barco a vapor"
+      ],
+      "correct": 0,
+      "explanation": "O nome veio de Manuel Francisco dos Anjos Ferreira, conhecido como \"Balaio\" por fabricar cestos de palha."
+    },
+    {
+      "category": "ALCÂNTARA",
+      "question": "Qual cidade histórica vizinha a São Luís foi tombada em 1948?",
+      "options": ["Imperatriz", "Caxias", "Viana", "Alcântara"],
+      "correct": 3,
+      "explanation": "Alcântara, do outro lado da Baía de São Marcos, conserva casarões e ruínas dos tempos do açúcar e algodão."
+    },
+    {
+      "category": "INDEPENDÊNCIA (1823)",
+      "question": "Quando o Maranhão aderiu oficialmente à Independência do Brasil?",
+      "options": [
+        "7 de setembro de 1822",
+        "2 de julho de 1823",
+        "28 de julho de 1823",
+        "15 de novembro de 1889"
+      ],
+      "correct": 2,
+      "explanation": "Quase um ano após o Grito do Ipiranga, o Maranhão aderiu à Independência em 28 de julho de 1823 — hoje feriado estadual."
+    },
+    {
+      "category": "ATENAS BRASILEIRA",
+      "question": "Por que São Luís ganhou o apelido de \"Atenas Brasileira\"?",
+      "options": [
+        "Pela força literária e poética",
+        "Pela forte imigração grega",
+        "Por abrigar ruínas antigas",
+        "Por ter o maior porto do país"
+      ],
+      "correct": 0,
+      "explanation": "No século XIX, São Luís destacou-se no Brasil por escritores e poetas como Gonçalves Dias, Sousândrade e Aluísio Azevedo."
+    }
+  ]
+}

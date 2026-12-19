@@ -1,0 +1,149 @@
+{
+  "id": "geografia-capitais",
+  "badge": "GEOGRAFIA",
+  "title": "Curiosidades de Geografia e Capitais",
+  "subtitle": "Capitais pouco conhecidas e curiosidades do mapa-múndi",
+  "topics": "Ásia • África • Europa • Oceania • Américas • Capitais",
+  "questions": [
+    {
+      "category": "Cazaquistão",
+      "question": "Qual é a atual capital do Cazaquistão?",
+      "options": ["Almaty", "Astana", "Tashkent", "Bishkek"],
+      "correct": 1,
+      "explanation": "Astana voltou a ser o nome oficial da capital do Cazaquistão em 2022 (após ter se chamado Nur-Sultan desde 2019); Almaty é a maior cidade, mas não é capital desde 1997."
+    },
+    {
+      "category": "Austrália",
+      "question": "Qual é a capital da Austrália?",
+      "options": ["Sydney", "Melbourne", "Canberra", "Brisbane"],
+      "correct": 2,
+      "explanation": "Canberra é uma cidade planejada criada como meio-termo entre Sydney e Melbourne, as duas maiores metrópoles do país."
+    },
+    {
+      "category": "Mianmar",
+      "question": "Qual cidade substituiu Yangon como capital de Mianmar?",
+      "options": ["Mandalay", "Naypyidaw", "Vientiane", "Phnom Penh"],
+      "correct": 1,
+      "explanation": "Em 2005–2006, o governo transferiu oficialmente a capital de Yangon para a cidade planejada de Naypyidaw."
+    },
+    {
+      "category": "Butão",
+      "question": "Qual é a capital do Butão, famosa por não ter semáforos?",
+      "options": ["Thimphu", "Katmandu", "Tashkent", "Mandalay"],
+      "correct": 0,
+      "explanation": "Thimphu é uma das pouquíssimas capitais do mundo sem semáforos — o trânsito em cruzamentos movimentados é orientado por policiais."
+    },
+    {
+      "category": "Canadá",
+      "question": "Qual é a capital do Canadá?",
+      "options": ["Toronto", "Montreal", "Vancouver", "Ottawa"],
+      "correct": 3,
+      "explanation": "Ottawa foi escolhida pela rainha Vitória em 1857, na divisa entre as áreas de língua inglesa e francesa."
+    },
+    {
+      "category": "Turquia",
+      "question": "Qual é a capital da Turquia?",
+      "options": ["Istambul", "Ancara", "Izmir", "Antália"],
+      "correct": 1,
+      "explanation": "Istambul é a maior cidade da Turquia, mas Ancara é a capital oficial desde a fundação da República turca em 1923."
+    },
+    {
+      "category": "Suíça",
+      "question": "Qual cidade atua como capital (sede federal) da Suíça?",
+      "options": ["Zurique", "Genebra", "Berna", "Basileia"],
+      "correct": 2,
+      "explanation": "Berna é a cidade federal (sede do governo e do parlamento), escolhida em 1848 em vez de Zurique ou Genebra."
+    },
+    {
+      "category": "Islândia",
+      "question": "Qual é a capital soberana mais ao norte do planeta?",
+      "options": ["Oslo", "Helsinque", "Estocolmo", "Reykjavík"],
+      "correct": 3,
+      "explanation": "Reykjavík, capital da Islândia, fica próxima ao Círculo Polar Ártico (cerca de 64° N)."
+    },
+    {
+      "category": "Nova Zelândia",
+      "question": "Qual é a capital soberana mais ao sul do mundo?",
+      "options": ["Wellington", "Auckland", "Canberra", "Hobart"],
+      "correct": 0,
+      "explanation": "Wellington fica na ponta sul da Ilha Norte da Nova Zelândia, a cerca de 41° S."
+    },
+    {
+      "category": "Belize",
+      "question": "Qual é a capital do Belize, criada após um furacão em 1961?",
+      "options": ["Belize City", "Belmopan", "Manágua", "Tegucigalpa"],
+      "correct": 1,
+      "explanation": "Depois que o furacão Hattie devastou Belize City em 1961, a capital foi transferida para o interior, em Belmopan."
+    },
+    {
+      "category": "Suriname",
+      "question": "Qual é a capital do Suriname, na América do Sul?",
+      "options": ["Georgetown", "Caiena", "Paramaribo", "Caracas"],
+      "correct": 2,
+      "explanation": "Paramaribo é a capital do Suriname, menor país independente da América do Sul e o único que tem o holandês como idioma oficial."
+    },
+    {
+      "category": "Guiana",
+      "question": "Qual é a capital da Guiana, nação anglófona sul-americana?",
+      "options": ["Georgetown", "Paramaribo", "Bridgetown", "Port of Spain"],
+      "correct": 0,
+      "explanation": "Georgetown é a capital da Guiana, único país independente da América do Sul com inglês como língua oficial."
+    },
+    {
+      "category": "Nigéria",
+      "question": "Qual cidade substituiu Lagos como capital da Nigéria em 1991?",
+      "options": ["Accra", "Dacar", "Abuja", "Nairobi"],
+      "correct": 2,
+      "explanation": "Abuja foi planejada no centro geográfico do país para desafogar Lagos e se tornou a capital oficial em 1991."
+    },
+    {
+      "category": "Marrocos",
+      "question": "Qual é a capital oficial do Marrocos?",
+      "options": ["Casablanca", "Marrakech", "Tânger", "Rabat"],
+      "correct": 3,
+      "explanation": "Apesar de Casablanca e Marrakech serem mais famosas, Rabat é a capital administrativa e política do Marrocos."
+    },
+    {
+      "category": "Tanzânia",
+      "question": "Qual é a capital oficial da Tanzânia?",
+      "options": ["Dodoma", "Dar es Salaam", "Kampala", "Kigali"],
+      "correct": 0,
+      "explanation": "Dodoma é a capital oficial da Tanzânia, enquanto Dar es Salaam continua sendo a maior cidade e polo econômico."
+    },
+    {
+      "category": "Maldivas",
+      "question": "Qual é a capital das Maldivas, no Oceano Índico?",
+      "options": ["Colombo", "Port Louis", "Victoria", "Malé"],
+      "correct": 3,
+      "explanation": "Malé ocupa uma ilha pequena e extremamente povoada no arquipélago das Maldivas."
+    },
+    {
+      "category": "Liechtenstein",
+      "question": "Qual é a capital do pequeno principado de Liechtenstein?",
+      "options": ["Berna", "Luxemburgo", "Mônaco", "Vaduz"],
+      "correct": 3,
+      "explanation": "Situada entre a Suíça e a Áustria, Vaduz é a capital de um dos menores países da Europa."
+    },
+    {
+      "category": "Eslovênia",
+      "question": "Qual é a capital da Eslovênia?",
+      "options": ["Zagreb", "Bratislava", "Liubliana", "Sófia"],
+      "correct": 2,
+      "explanation": "Liubliana é a capital e maior cidade da Eslovênia, famosa pelas pontes sobre o rio Ljubljanica."
+    },
+    {
+      "category": "Mongólia",
+      "question": "Qual é a capital da Mongólia, a mais fria do mundo?",
+      "options": ["Ulaanbaatar", "Astana", "Bishkek", "Pyongyang"],
+      "correct": 0,
+      "explanation": "Ulaanbaatar tem a menor temperatura média anual entre todas as capitais nacionais do planeta."
+    },
+    {
+      "category": "África do Sul",
+      "question": "Qual país é famoso por ter três capitais oficiais?",
+      "options": ["Austrália", "África do Sul", "Canadá", "Bolívia"],
+      "correct": 1,
+      "explanation": "A África do Sul divide os poderes entre Pretória (executiva), Cidade do Cabo (legislativa) e Bloemfontein (judiciária)."
+    }
+  ]
+}
