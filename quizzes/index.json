@@ -1,1 +1,17 @@
-["ads-produtividade", "paris", "roma", "rio-de-janeiro", "geografia-capitais", "historia-maranhao", "historia-brasil"]
+[
+  {
+    "name": "Cursos",
+    "icon": "🎓",
+    "quizzes": ["ads-produtividade"]
+  },
+  {
+    "name": "História e Geografia",
+    "icon": "🌎",
+    "quizzes": ["geografia-capitais", "historia-maranhao", "historia-brasil"]
+  },
+  {
+    "name": "Curiosidades",
+    "icon": "✨",
+    "quizzes": ["paris", "roma", "rio-de-janeiro"]
+  }
+]

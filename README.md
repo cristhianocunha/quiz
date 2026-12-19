@@ -20,7 +20,7 @@ Docker com Compose. Sem banco de dados e sem build de front-end. Também roda em
 1. No DNS, registro A `quiz` → IP da VPS.
 2. No Dokploy, crie um serviço **Docker Compose** apontando para este repositório (branch `main`).
 3. Em **Domains**: Host `quiz.cristhianocunha.top`, Path `/`, **Container Port `80`**, HTTPS ligado (Let's Encrypt).
-4. Deploy. Depois de cada push, faça redeploy (ou ligue o deploy automático pelo webhook do GitHub).
+4. Deploy. Depois disso, cada push no `main` atualiza o site automaticamente.
 
 O compose não publica porta no host: o Traefik do Dokploy fala direto com o container. O container roda somente leitura. As salas ficam em memória (`/tmp`, tmpfs) e somem a cada redeploy, então não atualize durante uma aula.
 
@@ -36,11 +36,17 @@ Abra em duas janelas (uma anônima): uma como admin, outra como participante.
 
 Cada quiz é um arquivo em `quizzes/`. O admin escolhe o quiz ao criar a sala, e os participantes recebem o quiz da sala automaticamente.
 
-| Quiz | Arquivo | Link direto |
-|------|---------|-------------|
-| Tecnologias para Produtividade Acadêmica (ADS) | `quizzes/ads-produtividade.json` | `/?quiz=ads-produtividade` |
-| Curiosidades de Paris | `quizzes/paris.json` | `/?quiz=paris` |
-| Curiosidades de Roma | `quizzes/roma.json` | `/?quiz=roma` |
+| Categoria | Quiz | Arquivo e link direto |
+|-----------|------|-----------------------|
+| Cursos | Tecnologias para Produtividade Acadêmica (ADS) | `ads-produtividade` |
+| História e Geografia | Curiosidades de Geografia e Capitais | `geografia-capitais` |
+| História e Geografia | História do Maranhão | `historia-maranhao` |
+| História e Geografia | Curiosidades da História do Brasil | `historia-brasil` |
+| Curiosidades | Curiosidades de Paris | `paris` |
+| Curiosidades | Curiosidades de Roma | `roma` |
+| Curiosidades | Curiosidades do Rio de Janeiro | `rio-de-janeiro` |
+
+O arquivo de cada quiz é `quizzes/<id>.json` e o link direto é `/?quiz=<id>`.
 
 O link direto pula a lista: "Sou Admin" já cria a sala com aquele quiz.
 
@@ -53,5 +59,9 @@ Na sala de espera, o admin vê um QR code ao lado do PIN. Ele abre `/?pin=<PIN>`
 1. Copie um arquivo existente para `quizzes/<id>.json`. O `<id>` usa só letras minúsculas, números e hífen.
 2. Preencha `id`, `badge` (selo curto no topo), `title`, `subtitle`, `topics` e as `questions`.
 3. Em cada pergunta: `category`, `question`, `options` (4 alternativas), `correct` (índice da certa: 0 = A, 1 = B, 2 = C, 3 = D) e `explanation` (aparece depois da resposta).
-4. Acrescente o `<id>` em `quizzes/index.json` (a ordem dali é a ordem da lista).
-5. Commit, push e redeploy no Dokploy.
+4. Em `quizzes/index.json`, acrescente o `<id>` na lista `quizzes` da categoria. A ordem do arquivo é a ordem na tela.
+5. Commit e push no `main`. O deploy é automático e apaga as salas abertas, então não faça push durante uma aula.
+
+### Categorias
+
+Ficam em `quizzes/index.json`. Cada uma tem `name`, `icon` (emoji) e `quizzes` (lista de ids). Para criar uma categoria, acrescente um bloco; para mudar um quiz de categoria, mova o id. Um id solto, fora de qualquer categoria, aparece em "Outros".

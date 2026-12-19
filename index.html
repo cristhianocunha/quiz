@@ -250,7 +250,8 @@
         <h2 class="text-3xl sm:text-4xl font-black tracking-tight drop-shadow-md">Escolha o quiz</h2>
         <p class="text-purple-200 font-semibold text-sm sm:text-base mt-1">A sala é criada com o quiz que você escolher.</p>
       </div>
-      <div id="quiz-choice-list" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+      <div id="quiz-category-tabs" class="flex flex-wrap justify-center gap-2 mb-6"></div>
+      <div id="quiz-choice-list" class="space-y-8"></div>
       <p id="quiz-choice-error" class="hidden text-center font-bold text-red-200 mt-4"></p>
       <div class="text-center mt-6">
         <button onclick="window.resetAllToHome()" class="bg-white/15 hover:bg-white/25 border border-white/20 px-5 py-2.5 rounded-xl transition text-sm font-extrabold">
@@ -687,7 +688,7 @@
     } from "./assets/realtime.js?v=3";
 
     // ==================== QUIZZES (arquivos em quizzes/) ====================
-    // Cada quiz é um JSON em quizzes/<id>.json; a lista fica em quizzes/index.json.
+    // Cada quiz é um JSON em quizzes/<id>.json; a lista, por categoria, fica em quizzes/index.json.
     const DEFAULT_QUIZ_ID = 'ads-produtividade';
     let QUESTIONS = [];
     let currentQuiz = null;
@@ -865,37 +866,95 @@
       await showQuizChooser();
     };
 
+    let selectedCategory = null; // null = todas
+
+    // quizzes/index.json: [{ name, icon, quizzes: [ids] }]. Um id solto na lista vai para "Outros".
+    function parseQuizIndex(raw) {
+      const groups = [];
+      const loose = [];
+      (Array.isArray(raw) ? raw : []).forEach(item => {
+        if (validQuizId(item)) loose.push(item);
+        else if (item && typeof item.name === 'string' && Array.isArray(item.quizzes)) {
+          groups.push({ name: item.name, icon: item.icon || '📚', ids: item.quizzes.filter(validQuizId) });
+        }
+      });
+      if (loose.length) groups.push({ name: 'Outros', icon: '📚', ids: loose });
+      return groups;
+    }
+
+    function createQuizCard(quiz) {
+      const card = document.createElement('button');
+      card.className = 'btn-3d bg-white text-gray-900 rounded-3xl p-6 text-left shadow-2xl border-b-8 border-purple-200 hover:border-yellow-400 transition';
+      card.innerHTML = `
+        <div class="flex items-center justify-between gap-3 mb-3">
+          <span class="bg-[#46178f] text-white font-black px-3 py-1 rounded-xl text-xs tracking-wider">${escapeHtml(quiz.badge || 'QUIZ')}</span>
+          <span class="text-xs font-black text-gray-500">${quiz.questions.length} perguntas</span>
+        </div>
+        <h4 class="text-xl sm:text-2xl font-black text-gray-900 leading-tight">${escapeHtml(quiz.title)}</h4>
+        <p class="text-sm font-semibold text-gray-600 mt-1">${escapeHtml(quiz.subtitle || '')}</p>
+        <p class="text-xs font-bold text-purple-700 mt-3">${escapeHtml(quiz.topics || '')}</p>
+        <div class="mt-4 font-black text-sm text-[#46178f]">Criar sala com este quiz ➔</div>`;
+      card.onclick = () => window.createHostRoom(quiz.id).catch(err => {
+        console.error(err);
+        const errBox = document.getElementById('quiz-choice-error');
+        errBox.textContent = 'Não foi possível criar a sala. Tente de novo.';
+        errBox.classList.remove('hidden');
+      });
+      return card;
+    }
+
+    function renderQuizChooser(groups) {
+      const tabs = document.getElementById('quiz-category-tabs');
+      const list = document.getElementById('quiz-choice-list');
+      if (!groups.some(g => g.name === selectedCategory)) selectedCategory = null;
+
+      tabs.innerHTML = '';
+      const total = groups.reduce((sum, g) => sum + g.quizzes.length, 0);
+      const options = [{ value: null, label: `Todos (${total})` }]
+        .concat(groups.map(g => ({ value: g.name, label: `${g.icon} ${g.name} (${g.quizzes.length})` })));
+      options.forEach(opt => {
+        const active = opt.value === selectedCategory;
+        const tab = document.createElement('button');
+        tab.type = 'button';
+        tab.setAttribute('aria-pressed', String(active));
+        tab.className = `px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold border transition ${active
+          ? 'bg-yellow-400 text-[#25076b] border-yellow-400 shadow-lg'
+          : 'bg-white/15 hover:bg-white/25 text-white border-white/20'}`;
+        tab.textContent = opt.label;
+        tab.onclick = () => { selectedCategory = opt.value; renderQuizChooser(groups); };
+        tabs.appendChild(tab);
+      });
+
+      list.innerHTML = '';
+      groups.filter(g => selectedCategory === null || g.name === selectedCategory).forEach(g => {
+        const section = document.createElement('div');
+        const title = document.createElement('h3');
+        title.className = 'text-lg sm:text-xl font-black mb-3';
+        title.textContent = `${g.icon} ${g.name}`;
+        const grid = document.createElement('div');
+        grid.className = 'grid grid-cols-1 md:grid-cols-2 gap-5';
+        g.quizzes.forEach(quiz => grid.appendChild(createQuizCard(quiz)));
+        section.append(title, grid);
+        list.appendChild(section);
+      });
+    }
+
     async function showQuizChooser() {
       const list = document.getElementById('quiz-choice-list');
       const errBox = document.getElementById('quiz-choice-error');
       errBox.classList.add('hidden');
-      list.innerHTML = '<div class="col-span-full text-center font-bold text-purple-200">Carregando quizzes...</div>';
+      document.getElementById('quiz-category-tabs').innerHTML = '';
+      list.innerHTML = '<div class="text-center font-bold text-purple-200">Carregando quizzes...</div>';
       showOnlyView('host-choose');
       try {
         const res = await fetch('quizzes/index.json', { cache: 'no-cache' });
-        const ids = (await res.json()).filter(validQuizId);
-        const quizzes = (await Promise.all(ids.map(id => fetchQuiz(id).catch(() => null)))).filter(Boolean);
-        list.innerHTML = '';
-        quizzes.forEach(quiz => {
-          const card = document.createElement('button');
-          card.className = 'btn-3d bg-white text-gray-900 rounded-3xl p-6 text-left shadow-2xl border-b-8 border-purple-200 hover:border-yellow-400 transition';
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-3 mb-3">
-              <span class="bg-[#46178f] text-white font-black px-3 py-1 rounded-xl text-xs tracking-wider">${escapeHtml(quiz.badge || 'QUIZ')}</span>
-              <span class="text-xs font-black text-gray-500">${quiz.questions.length} perguntas</span>
-            </div>
-            <h3 class="text-xl sm:text-2xl font-black text-gray-900 leading-tight">${escapeHtml(quiz.title)}</h3>
-            <p class="text-sm font-semibold text-gray-600 mt-1">${escapeHtml(quiz.subtitle || '')}</p>
-            <p class="text-xs font-bold text-purple-700 mt-3">${escapeHtml(quiz.topics || '')}</p>
-            <div class="mt-4 font-black text-sm text-[#46178f]">Criar sala com este quiz ➔</div>`;
-          card.onclick = () => window.createHostRoom(quiz.id).catch(err => {
-            console.error(err);
-            errBox.textContent = 'Não foi possível criar a sala. Tente de novo.';
-            errBox.classList.remove('hidden');
-          });
-          list.appendChild(card);
-        });
-        if (quizzes.length === 0) throw new Error('nenhum quiz');
+        const groups = await Promise.all(parseQuizIndex(await res.json()).map(async g => ({
+          ...g,
+          quizzes: (await Promise.all(g.ids.map(id => fetchQuiz(id).catch(err => { console.error(err); return null; })))).filter(Boolean)
+        })));
+        const filled = groups.filter(g => g.quizzes.length > 0);
+        if (filled.length === 0) throw new Error('nenhum quiz');
+        renderQuizChooser(filled);
       } catch (err) {
         console.error(err);
         list.innerHTML = '';
