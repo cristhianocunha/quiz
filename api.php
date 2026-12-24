@@ -19,6 +19,8 @@
 declare(strict_types=1);
 
 const DATA_TTL      = 12 * 3600;   // apaga coleções paradas há 12 h
+const ROOMS_PATH    = 'artifacts/quiz-ads-live/public/data/rooms'; // coleção das salas
+const ROOM_MAX_AGE_MS = 4 * 3600 * 1000; // sala é apagada 4 h depois de criada
 const MAX_BODY      = 64 * 1024;   // tamanho máximo de uma requisição
 const MAX_DOCS      = 500;         // documentos por coleção
 const MAX_SUBS      = 10;          // assinaturas por poll
@@ -157,6 +159,46 @@ function cleanupOldData(): void
     }
 }
 
+/**
+ * Apaga as salas criadas há mais de ROOM_MAX_AGE_MS, junto com os participantes
+ * (room_<pin>_players) e as respostas (room_<pin>_answers) de cada uma.
+ */
+function expireOldRooms(): void
+{
+    $limit = nowMs() - ROOM_MAX_AGE_MS;
+    $old = [];
+    foreach (readCollection(ROOMS_PATH)['docs'] as $pin => $entry) {
+        $created = $entry['data']['createdAt'] ?? null;
+        if (is_numeric($created) && $created < $limit) {
+            $old[] = (string) $pin;
+        }
+    }
+    if ($old === []) {
+        return;
+    }
+
+    mutateCollection(ROOMS_PATH, function (array &$col) use ($old) {
+        $changed = false;
+        foreach ($old as $pin) {
+            if (isset($col['docs'][$pin])) {
+                unset($col['docs'][$pin]);
+                $changed = true;
+            }
+        }
+        if ($changed) {
+            $col['ver']++;
+        }
+        return $changed;
+    });
+
+    $base = dirname(ROOMS_PATH);
+    foreach ($old as $pin) {
+        foreach (['players', 'answers'] as $sub) {
+            @unlink(collectionFile("{$base}/room_{$pin}_{$sub}"));
+        }
+    }
+}
+
 function requireData(array $req): array
 {
     $data = $req['data'] ?? null;
@@ -180,6 +222,8 @@ $req = json_decode($body, true);
 if (!is_array($req) || !isset($req['action']) || !is_string($req['action'])) {
     fail('requisição inválida');
 }
+
+expireOldRooms();
 
 if (random_int(1, 200) === 1) {
     cleanupOldData();
