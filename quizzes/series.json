@@ -1,0 +1,79 @@
+{
+  "id": "series",
+  "badge": "SÉRIES",
+  "title": "Quiz de Séries",
+  "subtitle": "Personagens, cidades e cenas que marcaram a TV",
+  "topics": "Breaking Bad • Stranger Things • Friends • Game of Thrones • The Office • La Casa de Papel • Lost • Round 6 • Wandinha • Chaves",
+  "questions": [
+    {
+      "category": "BREAKING BAD",
+      "question": "Qual é a profissão de Walter White antes de virar traficante?",
+      "options": ["Médico", "Professor de química", "Advogado", "Policial"],
+      "correct": 1,
+      "explanation": "Walter White é professor de química no ensino médio, e a doença o leva a fabricar metanfetamina."
+    },
+    {
+      "category": "STRANGER THINGS",
+      "question": "Em qual cidade fictícia a história de Stranger Things se passa?",
+      "options": ["Riverdale", "Derry", "Hawkins", "Sunnydale"],
+      "correct": 2,
+      "explanation": "Hawkins fica no estado de Indiana, nos Estados Unidos, e é cenário da série desde a primeira temporada."
+    },
+    {
+      "category": "FRIENDS",
+      "question": "Quantas temporadas Friends teve?",
+      "options": ["8", "9", "12", "10"],
+      "correct": 3,
+      "explanation": "A série teve 10 temporadas, de 1994 a 2004, com os seis amigos do Central Perk."
+    },
+    {
+      "category": "GAME OF THRONES",
+      "question": "Qual é o nome do líder dos Caminhantes Brancos?",
+      "options": ["Rei da Noite", "Rei Joffrey", "Rei Stannis", "Rei Robert"],
+      "correct": 0,
+      "explanation": "O Rei da Noite comanda os Caminhantes Brancos e tenta destruir os Sete Reinos de Westeros."
+    },
+    {
+      "category": "THE OFFICE",
+      "question": "Qual é o nome da empresa de papel onde Michael Scott trabalha na versão americana?",
+      "options": ["Sterling Cooper", "Dunder Mifflin", "Pearson Hardman", "Wernham Hogg"],
+      "correct": 1,
+      "explanation": "A Dunder Mifflin fica em Scranton, na Pensilvânia. Wernham Hogg é a empresa da versão britânica."
+    },
+    {
+      "category": "LA CASA DE PAPEL",
+      "question": "Como é chamado o mentor do plano para assaltar a Casa da Moeda na Espanha?",
+      "options": ["O Berlim", "O Tóquio", "O Professor", "O Rio"],
+      "correct": 2,
+      "explanation": "O Professor planeja o assalto e dá aos ladrões os nomes de cidades como código, como Tóquio, Berlim e Rio."
+    },
+    {
+      "category": "LOST",
+      "question": "Qual é o número do voo que cai na ilha em Lost?",
+      "options": ["Delta 442", "Oceanic 815", "Air France 447", "Pan Am 103"],
+      "correct": 1,
+      "explanation": "O voo Oceanic 815 sai da Austrália e cai numa ilha desconhecida no Pacífico."
+    },
+    {
+      "category": "ROUND 6",
+      "question": "Quantos jogos aparecem na primeira temporada de Round 6?",
+      "options": ["4", "5", "7", "6"],
+      "correct": 3,
+      "explanation": "São seis jogos infantis, como Batata Quente e Cabo de Guerra, todos com consequências mortais."
+    },
+    {
+      "category": "WANDINHA",
+      "question": "Qual é o nome da escola onde Wandinha estuda?",
+      "options": ["Nevermore", "Hogwarts", "Ilvermorny", "Beauxbatons"],
+      "correct": 0,
+      "explanation": "Nevermore Academy é a escola para jovens com habilidades especiais, em que Wandinha estuda."
+    },
+    {
+      "category": "CHAVES",
+      "question": "Qual é o nome do personagem que mora num barril na vila?",
+      "options": ["Chapolin", "Seu Madruga", "Chiquinha", "Chaves"],
+      "correct": 3,
+      "explanation": "Chaves é o garoto que mora num barril no vilarejo, onde convive com Quico, Chiquinha e Seu Madruga."
+    }
+  ]
+}
