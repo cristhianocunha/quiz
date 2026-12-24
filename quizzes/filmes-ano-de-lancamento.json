@@ -1,0 +1,79 @@
+{
+  "id": "filmes-ano-de-lancamento",
+  "badge": "CINEMA",
+  "title": "Em que ano foi lançado?",
+  "subtitle": "Acerte a data de lançamento dos filmes",
+  "topics": "Star Wars • Jurassic Park • Toy Story • Matrix • O Senhor dos Anéis • Avatar • Tubarão • Parasita • Interestelar • Barbie",
+  "questions": [
+    {
+      "category": "STAR WARS",
+      "question": "Em que ano foi lançado Star Wars: Uma Nova Esperança?",
+      "options": ["1971", "1977", "1980", "1983"],
+      "correct": 1,
+      "explanation": "Foi o primeiro filme da saga a chegar aos cinemas, em 1977."
+    },
+    {
+      "category": "JURASSIC PARK",
+      "question": "Em que ano Jurassic Park chegou aos cinemas?",
+      "options": ["1989", "1991", "1993", "1996"],
+      "correct": 2,
+      "explanation": "O filme foi lançado em 1993, dirigido por Steven Spielberg."
+    },
+    {
+      "category": "TOY STORY",
+      "question": "Em que ano foi lançado Toy Story, o primeiro longa da Pixar?",
+      "options": ["1992", "1995", "1998", "2001"],
+      "correct": 1,
+      "explanation": "Toy Story estreou em 1995 e foi a primeira animação inteiramente feita em computação gráfica."
+    },
+    {
+      "category": "MATRIX",
+      "question": "Em que ano Matrix estreou nos cinemas?",
+      "options": ["1999", "1996", "2002", "2004"],
+      "correct": 0,
+      "explanation": "Matrix é de 1999, o último ano do século XX, e ganhou duas sequências."
+    },
+    {
+      "category": "O SENHOR DOS ANÉIS",
+      "question": "Em que ano foi lançado O Senhor dos Anéis: A Sociedade do Anel?",
+      "options": ["1999", "2000", "2001", "2003"],
+      "correct": 2,
+      "explanation": "O filme de Peter Jackson estreou em 2001, o primeiro dos três da trilogia."
+    },
+    {
+      "category": "AVATAR",
+      "question": "Em que ano Avatar, de James Cameron, foi lançado?",
+      "options": ["2009", "2007", "2012", "2015"],
+      "correct": 0,
+      "explanation": "Avatar estreou em 2009 e ajudou a popularizar o 3D nos cinemas."
+    },
+    {
+      "category": "TUBARÃO",
+      "question": "Em que ano estreou Tubarão, de Steven Spielberg?",
+      "options": ["1971", "1975", "1978", "1981"],
+      "correct": 1,
+      "explanation": "O filme de 1975 é considerado o primeiro grande blockbuster do cinema."
+    },
+    {
+      "category": "PARASITA",
+      "question": "Em que ano foi lançado Parasita, de Bong Joon-ho?",
+      "options": ["2017", "2018", "2019", "2020"],
+      "correct": 2,
+      "explanation": "Parasita estreou em 2019, ganhou a Palma de Ouro em Cannes e, no ano seguinte, o Oscar de Melhor Filme."
+    },
+    {
+      "category": "INTERESTELAR",
+      "question": "Em que ano foi lançado Interestelar, de Christopher Nolan?",
+      "options": ["2012", "2013", "2016", "2014"],
+      "correct": 3,
+      "explanation": "Interestelar estreou em 2014 e se passa numa viagem pelo espaço para salvar a humanidade."
+    },
+    {
+      "category": "BARBIE",
+      "question": "Em que ano Barbie, dirigido por Greta Gerwig, chegou aos cinemas?",
+      "options": ["2021", "2022", "2023", "2024"],
+      "correct": 2,
+      "explanation": "O filme estreou em 2023 e foi um dos maiores sucessos de bilheteria do ano."
+    }
+  ]
+}
