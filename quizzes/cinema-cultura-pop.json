@@ -1,0 +1,79 @@
+{
+  "id": "cinema-cultura-pop",
+  "badge": "CINEMA",
+  "title": "Cinema e Cultura Pop",
+  "subtitle": "Filmes que quase todo mundo já viu",
+  "topics": "De Volta para o Futuro • O Rei Leão • Jurassic Park • Titanic • O Senhor dos Anéis • Harry Potter • Vingadores • Matrix • Forrest Gump",
+  "questions": [
+    {
+      "category": "DE VOLTA PARA O FUTURO",
+      "question": "Qual é o carro que o Doc Brown transforma em máquina do tempo?",
+      "options": ["Fusca", "DeLorean", "Ford Mustang", "Trem a vapor"],
+      "correct": 1,
+      "explanation": "O carro é um DeLorean DMC-12, que ganha um reator nuclear para viajar no tempo."
+    },
+    {
+      "category": "O REI LEÃO",
+      "question": "Qual é o nome do pai de Simba?",
+      "options": ["Scar", "Mufasa", "Rafiki", "Timão"],
+      "correct": 1,
+      "explanation": "Mufasa é o rei das Terras do Reino. Scar é o irmão dele, que trama contra Simba."
+    },
+    {
+      "category": "JURASSIC PARK",
+      "question": "Quem é o empresário que cria o parque de dinossauros no filme de 1993?",
+      "options": ["Ian Malcolm", "John Hammond", "Alan Grant", "Dennis Nedry"],
+      "correct": 1,
+      "explanation": "John Hammond é o idealizador do parque. Ian Malcolm é o matemático, e Alan Grant é o paleontólogo."
+    },
+    {
+      "category": "TITANIC",
+      "question": "Quem dirigiu o filme Titanic, de 1997?",
+      "options": ["Steven Spielberg", "James Cameron", "Peter Jackson", "Ridley Scott"],
+      "correct": 1,
+      "explanation": "James Cameron também dirigiu Avatar e O Exterminador do Futuro."
+    },
+    {
+      "category": "TITANIC",
+      "question": "Quantos Oscars o Titanic levou para casa?",
+      "options": ["5", "8", "11", "14"],
+      "correct": 2,
+      "explanation": "O filme levou 11 estatuetas, empatando com Ben-Hur e O Retorno do Rei no recorde de mais Oscars."
+    },
+    {
+      "category": "O SENHOR DOS ANÉIS",
+      "question": "O que Frodo precisa destruir na Montanha da Perdição?",
+      "options": ["Um cajado mágico", "O Anel Único", "Uma coroa de ouro", "Um cristal élfico"],
+      "correct": 1,
+      "explanation": "O Anel Único foi forjado por Sauron. Só ele pode ser destruído no fogo da Montanha da Perdição."
+    },
+    {
+      "category": "HARRY POTTER",
+      "question": "Qual é o nome da coruja que entrega as cartas para Harry?",
+      "options": ["Errol", "Pig", "Hedwig", "Fawkes"],
+      "correct": 2,
+      "explanation": "Hedwig é a coruja branca de Harry. Fawkes é a fênix de Dumbledore."
+    },
+    {
+      "category": "VINGADORES",
+      "question": "Quantas Joias do Infinito existem no universo Marvel?",
+      "options": ["4", "5", "6", "7"],
+      "correct": 2,
+      "explanation": "São seis joias: Poder, Espaço, Realidade, Alma, Mente e Tempo."
+    },
+    {
+      "category": "MATRIX",
+      "question": "Qual pílula Morpheus oferece a Neo para revelar a verdade?",
+      "options": ["A azul", "A vermelha", "A verde", "A amarela"],
+      "correct": 1,
+      "explanation": "A pílula vermelha mostra a realidade. A azul faz Neo voltar à vida anterior."
+    },
+    {
+      "category": "FORREST GUMP",
+      "question": "Em qual esporte Forrest se torna famoso e chega à seleção dos Estados Unidos?",
+      "options": ["Futebol", "Tênis de mesa", "Basquete", "Corrida"],
+      "correct": 1,
+      "explanation": "Forrest aprende tênis de mesa no Exército, vira estrela e representa os EUA em torneios, inclusive na China."
+    }
+  ]
+}

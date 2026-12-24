@@ -13,5 +13,10 @@
     "name": "Curiosidades",
     "icon": "✨",
     "quizzes": ["paris", "roma", "rio-de-janeiro"]
+  },
+  {
+    "name": "Cultura Pop",
+    "icon": "🎬",
+    "quizzes": ["cinema-cultura-pop"]
   }
 ]
