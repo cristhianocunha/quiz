@@ -1,0 +1,84 @@
+{
+  "id": "cinema-cultura-pop-2",
+  "badge": "CINEMA",
+  "title": "Mais Cinema e Cultura Pop",
+  "subtitle": "Personagens, vilões e frases famosas",
+  "topics": "Star Wars • Toy Story • Shrek • O Silêncio dos Inocentes • Ratatouille • Gladiador • Clube da Luta • Pulp Fiction • Caça-Fantasmas • Frozen",
+  "questions": [
+    {
+      "category": "STAR WARS",
+      "question": "Na trilogia original, quem revela ser o pai de Luke Skywalker?",
+      "options": ["Obi-Wan Kenobi", "Darth Vader", "Han Solo", "Yoda"],
+      "correct": 1,
+      "explanation": "Darth Vader revela a verdade em O Império Contra-Ataca. Obi-Wan é o mentor de Luke, e Yoda também o treina."
+    },
+    {
+      "category": "TOY STORY",
+      "question": "Qual é o nome do xerife de brinquedo que é o dono original do quarto de Andy?",
+      "options": ["Buzz", "Rex", "Woody", "Slinky"],
+      "correct": 2,
+      "explanation": "Woody é o xerife de pano. Buzz Lightyear é o astronauta, Rex é o dinossauro e Slinky é o cachorro de mola."
+    },
+    {
+      "category": "SHREK",
+      "question": "Qual personagem falante é um burro e o melhor amigo do Shrek?",
+      "options": ["Pinóquio", "Gato de Botas", "Dragão", "Burro"],
+      "correct": 3,
+      "explanation": "O burro acompanha o Shrek desde o início, mesmo sem ser convidado para a jornada."
+    },
+    {
+      "category": "O SILÊNCIO DOS INOCENTES",
+      "question": "Qual é a profissão de Hannibal Lecter?",
+      "options": ["Advogado", "Cirurgião", "Psiquiatra", "Detetive"],
+      "correct": 2,
+      "explanation": "Hannibal é psiquiatra e também assassino. O papel rendeu o Oscar de Melhor Ator a Anthony Hopkins."
+    },
+    {
+      "category": "RATATOUILLE",
+      "question": "Em Ratatouille, qual animal sonha em ser chef de cozinha em Paris?",
+      "options": ["Pombo", "Gato", "Sapo", "Rato"],
+      "correct": 3,
+      "explanation": "Remy é um rato que aprende a cozinhar e acaba trabalhando com o chef Linguini."
+    },
+    {
+      "category": "GLADIADOR",
+      "question": "Qual é o nome do general romano que vira gladiador depois de ser traído?",
+      "options": ["Maximus", "Commodus", "Proximo", "Marco Aurélio"],
+      "correct": 0,
+      "explanation": "Maximus é traído pelo imperador Commodus, que manda matá-lo e à família. Ele sobrevive e vira gladiador."
+    },
+    {
+      "category": "CLUBE DA LUTA",
+      "question": "Qual é a primeira regra do Clube da Luta?",
+      "options": [
+        "Você não fala sobre o Clube da Luta",
+        "Sempre use protetor bucal",
+        "Nunca lute sem camisa",
+        "Só lute à noite"
+      ],
+      "correct": 0,
+      "explanation": "A primeira regra é não falar sobre o clube. A segunda repete a mesma coisa, de outro jeito."
+    },
+    {
+      "category": "PULP FICTION",
+      "question": "Qual é o nome do personagem que John Travolta interpreta em Pulp Fiction?",
+      "options": ["Jules Winnfield", "Vincent Vega", "Marsellus Wallace", "Butch Coolidge"],
+      "correct": 1,
+      "explanation": "Vincent Vega é um assassino de aluguel. Jules é o parceiro dele, e Marsellus é o chefe."
+    },
+    {
+      "category": "CAÇA-FANTASMAS",
+      "question": "Qual é o nome do fantasma gigante de marshmallow que ataca Nova York?",
+      "options": ["Slimer", "Stay Puft", "Zuul", "Vinz Clortho"],
+      "correct": 1,
+      "explanation": "Stay Puft é um boneco de marshmallow que vira fantasma gigante no final do primeiro filme."
+    },
+    {
+      "category": "FROZEN",
+      "question": "Qual é o nome do boneco de neve que sonha em ver o verão?",
+      "options": ["Sven", "Kristoff", "Olaf", "Hans"],
+      "correct": 2,
+      "explanation": "Olaf é o boneco de neve criado pela magia de Elsa. Ele adora a ideia de um verão quentinho."
+    }
+  ]
+}

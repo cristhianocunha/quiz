@@ -17,6 +17,6 @@
   {
     "name": "Cultura Pop",
     "icon": "🎬",
-    "quizzes": ["cinema-cultura-pop"]
+    "quizzes": ["cinema-cultura-pop", "cinema-cultura-pop-2"]
   }
 ]
