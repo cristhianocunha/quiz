@@ -1,0 +1,79 @@
+{
+  "id": "mpb",
+  "badge": "MPB",
+  "title": "MPB: Música Popular Brasileira",
+  "subtitle": "Compositores, movimentos e clássicos",
+  "topics": "Tom Jobim • Chico Buarque • Caetano Veloso • Gilberto Gil • Clube da Esquina • Elis Regina • Cartola • Djavan • Jorge Ben Jor • Milton Nascimento",
+  "questions": [
+    {
+      "category": "TOM JOBIM",
+      "question": "Quem compôs a letra de \"Garota de Ipanema\" junto com Tom Jobim?",
+      "options": ["Chico Buarque", "Vinicius de Moraes", "Caetano Veloso", "Gilberto Gil"],
+      "correct": 1,
+      "explanation": "Vinicius de Moraes escreveu a letra, e a música virou um dos maiores sucessos da bossa nova."
+    },
+    {
+      "category": "CHICO BUARQUE",
+      "question": "Qual peça de teatro de Chico Buarque satiriza a malandragem carioca?",
+      "options": ["O Rei da Vela", "Gota d'Água", "Morte e Vida Severina", "Ópera do Malandro"],
+      "correct": 3,
+      "explanation": "Ópera do Malandro, de 1978, é inspirada na Ópera dos Mendigos. Gota d'Água foi escrita com Paulo Pontes."
+    },
+    {
+      "category": "TROPICÁLIA",
+      "question": "Qual movimento de 1967-68, liderado por Caetano Veloso e Gilberto Gil, misturou a música brasileira com guitarra elétrica e rock?",
+      "options": ["Bossa Nova", "Jovem Guarda", "Tropicália", "Clube da Esquina"],
+      "correct": 2,
+      "explanation": "A Tropicália quebrou o padrão da MPB da época e foi vista como um movimento de vanguarda."
+    },
+    {
+      "category": "GILBERTO GIL",
+      "question": "Gilberto Gil foi ministro da Cultura em qual governo?",
+      "options": ["Fernando Henrique Cardoso", "Dilma Rousseff", "Lula", "Fernando Collor"],
+      "correct": 2,
+      "explanation": "Gil foi ministro da Cultura no primeiro governo Lula, entre 2003 e 2008."
+    },
+    {
+      "category": "CLUBE DA ESQUINA",
+      "question": "Em qual cidade surgiu o movimento Clube da Esquina?",
+      "options": ["Rio de Janeiro", "Belo Horizonte", "Salvador", "Recife"],
+      "correct": 1,
+      "explanation": "O movimento reúne músicos mineiros como Milton Nascimento, Lô Borges e Beto Guedes."
+    },
+    {
+      "category": "ELIS REGINA",
+      "question": "Qual é o apelido da cantora Elis Regina?",
+      "options": ["Pimentinha", "Rainha", "Passarinho", "Sereia"],
+      "correct": 0,
+      "explanation": "Elis era chamada de Pimentinha por causa da personalidade forte e do jeito intenso de cantar."
+    },
+    {
+      "category": "CARTOLA",
+      "question": "Cartola foi um dos fundadores de qual escola de samba?",
+      "options": ["Portela", "Estação Primeira de Mangueira", "Império Serrano", "Beija-Flor"],
+      "correct": 1,
+      "explanation": "Cartola fundou a Mangueira em 1928, ao lado de outros sambistas do Morro da Mangueira."
+    },
+    {
+      "category": "DJAVAN",
+      "question": "Qual cantor é autor de \"Oceano\" e \"Flor de Lis\"?",
+      "options": ["Jorge Ben Jor", "Ivan Lins", "Alceu Valença", "Djavan"],
+      "correct": 3,
+      "explanation": "Djavan é conhecido pelo estilo que mistura samba, jazz e a música nordestina."
+    },
+    {
+      "category": "JORGE BEN JOR",
+      "question": "Quem compôs \"Mas que nada\", regravada com sucesso no mundo inteiro?",
+      "options": ["Tom Jobim", "Jorge Ben Jor", "Dorival Caymmi", "Carlos Lyra"],
+      "correct": 1,
+      "explanation": "Jorge Ben compôs a música em 1963. Ela ficou famosa internacionalmente na versão do grupo Sérgio Mendes."
+    },
+    {
+      "category": "MILTON NASCIMENTO",
+      "question": "Quem escreveu a letra de \"Travessia\", com Milton Nascimento?",
+      "options": ["Chico Buarque", "Fernando Brant", "Vinicius de Moraes", "Ronaldo Bastos"],
+      "correct": 1,
+      "explanation": "Fernando Brant é o parceiro de Milton em várias canções, incluindo Travessia, de 1967."
+    }
+  ]
+}
