@@ -1,0 +1,78 @@
+{
+  "id": "desenhos-animados",
+  "badge": "DESENHO",
+  "title": "Desenhos Animados",
+  "subtitle": "Personagens que marcaram a infância",
+  "questions": [
+    {
+      "category": "OS SIMPSONS",
+      "question": "Como se chama o bar do Moe em Springfield?",
+      "options": ["Krusty Burger", "Moe's Tavern", "Lard Lad Donuts", "Kwik-E-Mart"],
+      "correct": 1,
+      "explanation": "O Moe's Tavern é um dos cenários mais frequentes da série, onde Homer costuma beber."
+    },
+    {
+      "category": "BOB ESPONJA",
+      "question": "Onde Bob Esponja trabalha como cozinheiro?",
+      "options": ["Pizzaria do Patrick", "Loja de Pesca", "Lanchonete Siri Cascudo", "Academia do Lula"],
+      "correct": 2,
+      "explanation": "Bob faz hambúrgueres na lanchonete mais famosa de Fenda do Biquíni."
+    },
+    {
+      "category": "TOM E JERRY",
+      "question": "Qual é o nome do ratinho que o gato Tom persegue sem parar?",
+      "options": ["Speedy", "Pinky", "Remy", "Jerry"],
+      "correct": 3,
+      "explanation": "Jerry é o ratinho esperto que vive driblando Tom nas brigas da série."
+    },
+    {
+      "category": "SCOOBY-DOO",
+      "question": "Qual é o cachorro falante que investiga mistérios com a Gangue?",
+      "options": ["Snoopy", "Pluto", "Scooby-Doo", "Astro"],
+      "correct": 2,
+      "explanation": "Scooby-Doo e Salsicha sempre fogem de monstros, mas no fim desmascaram o vilão."
+    },
+    {
+      "category": "POKÉMON",
+      "question": "Qual Pokémon é o companheiro inseparável do Ash?",
+      "options": ["Charmander", "Squirtle", "Bulbasaur", "Pikachu"],
+      "correct": 3,
+      "explanation": "Pikachu é um Pokémon elétrico e acompanha Ash em quase toda a série."
+    },
+    {
+      "category": "DRAGON BALL",
+      "question": "Quantas Esferas do Dragão existem?",
+      "options": ["5", "6", "7", "9"],
+      "correct": 2,
+      "explanation": "Quem reunir as sete esferas pode chamar o dragão Shenlong e pedir um desejo."
+    },
+    {
+      "category": "OS FLINTSTONES",
+      "question": "Qual é o nome do dinossauro de estimação da família Flintstone?",
+      "options": ["Hoppy", "Dino", "Gazoo", "Snorky"],
+      "correct": 1,
+      "explanation": "Dino é o dinossauro de estimação da família, que vive na cidade de Bedrock."
+    },
+    {
+      "category": "LOONEY TUNES",
+      "question": "Qual é o coelho sabichão dos Looney Tunes, sempre com uma cenoura na boca?",
+      "options": ["Pica-Pau", "Piu-Piu", "Pernalonga", "Frajola"],
+      "correct": 2,
+      "explanation": "Pernalonga é o coelho que vive pregando peças nos caçadores e nos vilões da série."
+    },
+    {
+      "category": "GARFIELD",
+      "question": "Quem é o dono do gato Garfield?",
+      "options": ["Odie", "Nermal", "Pooky", "Jon Arbuckle"],
+      "correct": 3,
+      "explanation": "Jon Arbuckle é o dono de Garfield, que convive com ele e com o cachorro Odie."
+    },
+    {
+      "category": "NARUTO",
+      "question": "Qual é o nome da vila onde Naruto mora?",
+      "options": ["Vila da Areia", "Vila da Folha", "Vila da Névoa", "Vila da Pedra"],
+      "correct": 1,
+      "explanation": "A Vila da Folha é o lar de Naruto, que sonha em se tornar o Hokage."
+    }
+  ]
+}
