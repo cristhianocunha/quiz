@@ -1,0 +1,43 @@
+{
+  "id": "adivinhe-pela-cena",
+  "badge": "CENA",
+  "title": "Adivinhe o filme pela cena",
+  "subtitle": "Cada pergunta descreve uma cena. Qual é o filme?",
+  "questions": [
+    {
+      "category": "SUSPENSE",
+      "question": "Uma mulher para num hotel de beira de estrada e toma banho. Enquanto a água cai, alguém aparece atrás da cortina do chuveiro. Qual é o filme?",
+      "options": ["Psicose", "Halloween", "Sexta-Feira 13", "O Iluminado"],
+      "correct": 0,
+      "explanation": "A cena do chuveiro é uma das mais famosas de Alfred Hitchcock, do filme de 1960."
+    },
+    {
+      "category": "FICÇÃO CIENTÍFICA",
+      "question": "A tripulação de uma nave cargueira recebe um sinal de socorro e leva a bordo uma criatura que se prende ao rosto de um dos tripulantes. Qual é o filme?",
+      "options": ["Predador", "Alien, o Oitavo Passageiro", "Event Horizon", "Solaris"],
+      "correct": 1,
+      "explanation": "Ridley Scott dirigiu o filme de 1979, em que a tripulação da nave Nostromo enfrenta a criatura."
+    },
+    {
+      "category": "SUSPENSE",
+      "question": "Um menino diz a um psicólogo que vê pessoas mortas. O médico tenta ajudá-lo sem perceber algo importante sobre a própria vida. Qual é o filme?",
+      "options": ["Os Outros", "O Sexto Sentido", "A Vila", "Sinais"],
+      "correct": 1,
+      "explanation": "M. Night Shyamalan dirigiu o filme de 1999, com Bruce Willis e Haley Joel Osment."
+    },
+    {
+      "category": "AÇÃO",
+      "question": "Um príncipe volta para casa para assumir o trono de um país africano escondido do mundo, onde a tecnologia é muito avançada. Qual é o filme?",
+      "options": ["Aquaman", "Thor: Ragnarok", "Pantera Negra", "Doutor Estranho"],
+      "correct": 2,
+      "explanation": "O filme de 2018 se passa em Wakanda, país fictício e escondido, cercado de montanhas."
+    },
+    {
+      "category": "TERROR",
+      "question": "Um escritor aceita um emprego de inverno, cuidando de um hotel isolado na montanha com a família. Aos poucos, ele perde a sanidade. Qual é o filme?",
+      "options": ["Sexta-Feira 13", "Poltergeist", "O Iluminado", "O Massacre da Serra Elétrica"],
+      "correct": 2,
+      "explanation": "Stanley Kubrick dirigiu o filme de 1980, baseado no romance de Stephen King."
+    }
+  ]
+}

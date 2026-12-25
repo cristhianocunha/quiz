@@ -17,7 +17,7 @@
   {
     "name": "Cultura Pop",
     "icon": "🎬",
-    "quizzes": ["cinema-cultura-pop", "cinema-cultura-pop-2", "filmes-ano-de-lancamento", "series", "filmes-acao-aventura", "filmes-brasileiros"]
+    "quizzes": ["cinema-cultura-pop", "cinema-cultura-pop-2", "filmes-ano-de-lancamento", "series", "filmes-acao-aventura", "filmes-brasileiros", "adivinhe-pela-cena"]
   },
   {
     "name": "Música",
