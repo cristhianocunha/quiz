@@ -3,7 +3,6 @@
   "badge": "CINEMA",
   "title": "Em que ano foi lançado?",
   "subtitle": "Acerte a data de lançamento dos filmes",
-  "topics": "Star Wars • Jurassic Park • Toy Story • Matrix • O Senhor dos Anéis • Avatar • Tubarão • Parasita • Interestelar • Barbie",
   "questions": [
     {
       "category": "STAR WARS",
