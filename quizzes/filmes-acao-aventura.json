@@ -1,0 +1,78 @@
+{
+  "id": "filmes-acao-aventura",
+  "badge": "AÇÃO",
+  "title": "Filmes de Ação e Aventura",
+  "subtitle": "Perseguições, heróis e explosões",
+  "questions": [
+    {
+      "category": "INDIANA JONES",
+      "question": "Qual objeto Indiana Jones procura em Os Caçadores da Arca Perdida?",
+      "options": ["Cálice Sagrado", "Arca da Aliança", "Pedra Filosofal", "Coroa de Gengis Khan"],
+      "correct": 1,
+      "explanation": "A Arca da Aliança é o objeto que os nazistas querem usar para ganhar poder, e Indy tenta encontrá-la primeiro."
+    },
+    {
+      "category": "MAD MAX",
+      "question": "Quem dirigiu Mad Max: Estrada da Fúria, de 2015?",
+      "options": ["Ridley Scott", "George Miller", "James Cameron", "Michael Bay"],
+      "correct": 1,
+      "explanation": "George Miller criou a franquia em 1979 e voltou a dirigir o quarto filme 36 anos depois."
+    },
+    {
+      "category": "TOP GUN",
+      "question": "Qual é o indicativo de chamada do personagem de Tom Cruise em Top Gun?",
+      "options": ["Iceman", "Goose", "Maverick", "Viper"],
+      "correct": 2,
+      "explanation": "Maverick é o piloto rebelde de Pete Mitchell. Iceman, Goose e Viper são outros pilotos da mesma base."
+    },
+    {
+      "category": "DURO DE MATAR",
+      "question": "Em qual prédio se passa a maior parte da ação de Duro de Matar?",
+      "options": ["Empire State", "Nakatomi Plaza", "Chrysler Building", "Edifício Flatiron"],
+      "correct": 1,
+      "explanation": "John McClane enfrenta os criminosos no Nakatomi Plaza, um arranha-céu fictício em Los Angeles."
+    },
+    {
+      "category": "ROCKY",
+      "question": "Quem é o treinador de Rocky Balboa?",
+      "options": ["Apollo", "Mickey", "Paulie", "Duke"],
+      "correct": 1,
+      "explanation": "Mickey treina Rocky desde o começo da carreira de boxe, e a academia dele é o ponto de partida da história."
+    },
+    {
+      "category": "MISSÃO: IMPOSSÍVEL",
+      "question": "Qual é o nome do agente que Tom Cruise interpreta na franquia Missão: Impossível?",
+      "options": ["Ethan Hunt", "James Bond", "Jason Bourne", "Ray Hunt"],
+      "correct": 0,
+      "explanation": "Ethan Hunt é o agente da IMF que aparece em todos os filmes da série, desde 1996."
+    },
+    {
+      "category": "O EXTERMINADOR DO FUTURO",
+      "question": "Quem interpreta o T-800 no primeiro O Exterminador do Futuro, de 1984?",
+      "options": ["Sylvester Stallone", "Arnold Schwarzenegger", "Jean-Claude Van Damme", "Bruce Willis"],
+      "correct": 1,
+      "explanation": "Arnold Schwarzenegger faz o T-800, o robô enviado do futuro para matar Sarah Connor."
+    },
+    {
+      "category": "SPEED",
+      "question": "Qual é a velocidade mínima que o ônibus de Speed precisa manter para não explodir?",
+      "options": ["50 mph", "30 mph", "70 mph", "100 mph"],
+      "correct": 0,
+      "explanation": "Se a velocidade cair abaixo de 50 mph (cerca de 80 km/h), a bomba acoplada ao ônibus explode."
+    },
+    {
+      "category": "PIRATAS DO CARIBE",
+      "question": "Quem interpreta o capitão Jack Sparrow?",
+      "options": ["Orlando Bloom", "Johnny Depp", "Geoffrey Rush", "Keira Knightley"],
+      "correct": 1,
+      "explanation": "Johnny Depp criou o personagem em A Maldição do Pérola Negra, de 2003, e voltou em várias sequências."
+    },
+    {
+      "category": "JOGOS VORAZES",
+      "question": "De qual distrito são Katniss Everdeen e Peeta Mellark?",
+      "options": ["Distrito 1", "Distrito 4", "Distrito 12", "Capital"],
+      "correct": 2,
+      "explanation": "Os dois são do Distrito 12, a região mais pobre de Panem, e se oferecem para os Jogos no lugar de uma irmã."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "filmes-brasileiros",
+  "badge": "BRASIL",
+  "title": "Cinema Brasileiro",
+  "subtitle": "Filmes que marcaram o cinema nacional",
+  "questions": [
+    {
+      "category": "CENTRAL DO BRASIL",
+      "question": "Qual atriz brasileira foi indicada ao Oscar de Melhor Atriz por Central do Brasil?",
+      "options": ["Sônia Braga", "Fernanda Montenegro", "Glória Pires", "Marieta Severo"],
+      "correct": 1,
+      "explanation": "Fernanda Montenegro foi indicada ao Oscar pelo papel de Dora, uma senhora que escreve cartas para analfabetos."
+    },
+    {
+      "category": "CARANDIRU",
+      "question": "Quem dirigiu Carandiru, de 2003?",
+      "options": ["Hector Babenco", "Fernando Meirelles", "Walter Salles", "Cacá Diegues"],
+      "correct": 0,
+      "explanation": "Babenco dirigiu o filme baseado no livro de Drauzio Varella, médico que trabalhou na antiga penitenciária."
+    },
+    {
+      "category": "O AUTO DA COMPADECIDA",
+      "question": "Quem interpreta Chicó em O Auto da Compadecida?",
+      "options": ["Matheus Nachtergaele", "Selton Mello", "Lima Duarte", "Fernanda Torres"],
+      "correct": 1,
+      "explanation": "Selton Mello faz Chicó, famoso pela frase \"não sei, só sei que foi assim\". Matheus Nachtergaele faz João Grilo."
+    },
+    {
+      "category": "DONA FLOR",
+      "question": "Quem interpreta Dona Flor em Dona Flor e Seus Dois Maridos, de 1976?",
+      "options": ["Sônia Braga", "Regina Duarte", "Lucélia Santos", "Vera Fischer"],
+      "correct": 0,
+      "explanation": "O filme de Bruno Barreto é baseado no romance de Jorge Amado e foi um dos maiores sucessos do cinema nacional."
+    },
+    {
+      "category": "TROPA DE ELITE",
+      "question": "Quem dirigiu Tropa de Elite, de 2007?",
+      "options": ["José Padilha", "Fernando Meirelles", "Bruno Barreto", "Kleber Mendonça Filho"],
+      "correct": 0,
+      "explanation": "Padilha dirigiu o filme, que ganhou o Urso de Ouro no Festival de Berlim em 2008."
+    },
+    {
+      "category": "AINDA ESTOU AQUI",
+      "question": "Qual filme brasileiro venceu o Oscar de Melhor Filme Internacional em 2025?",
+      "options": ["Central do Brasil", "Ainda Estou Aqui", "Cidade de Deus", "O Pagador de Promessas"],
+      "correct": 1,
+      "explanation": "Ainda Estou Aqui, de Walter Salles, levou a estatueta de Melhor Filme Internacional na cerimônia de 2025."
+    },
+    {
+      "category": "CIDADE DE DEUS",
+      "question": "Quem dirigiu Cidade de Deus, junto com Kátia Lund?",
+      "options": ["Walter Salles", "Fernando Meirelles", "Cacá Diegues", "Bong Joon-ho"],
+      "correct": 1,
+      "explanation": "Fernando Meirelles dirigiu o filme de 2002, baseado no livro de Paulo Lins sobre a violência no Rio de Janeiro."
+    },
+    {
+      "category": "O PALHAÇO",
+      "question": "Quem dirigiu e também protagonizou O Palhaço, de 2011?",
+      "options": ["Selton Mello", "Wagner Moura", "Rodrigo Santoro", "Lázaro Ramos"],
+      "correct": 0,
+      "explanation": "Selton Mello dirigiu e interpretou Benjamim, um palhaço de circo que vive uma crise de identidade."
+    },
+    {
+      "category": "BACURAU",
+      "question": "Quem dirigiu Bacurau, ao lado de Juliano Dornelles?",
+      "options": ["Kleber Mendonça Filho", "Anna Muylaert", "José Padilha", "Cacá Diegues"],
+      "correct": 0,
+      "explanation": "Bacurau, de 2019, é um faroeste brasileiro que ganhou o Prêmio do Júri no Festival de Cannes."
+    },
+    {
+      "category": "QUE HORAS ELA VOLTA?",
+      "question": "Quem protagoniza Que Horas Ela Volta?, de 2015?",
+      "options": ["Regina Casé", "Taís Araújo", "Sônia Braga", "Débora Falabella"],
+      "correct": 0,
+      "explanation": "Regina Casé vive Val, empregada doméstica que reencontra a filha em São Paulo depois de anos."
+    }
+  ]
+}
