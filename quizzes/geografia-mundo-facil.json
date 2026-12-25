@@ -1,0 +1,78 @@
+{
+  "id": "geografia-mundo-facil",
+  "badge": "MUNDO",
+  "title": "Geografia do Mundo (fácil)",
+  "subtitle": "Perguntas fáceis para começar",
+  "questions": [
+    {
+      "category": "PAÍSES",
+      "question": "Qual é o maior país do mundo em área?",
+      "options": ["Canadá", "China", "Rússia", "Estados Unidos"],
+      "correct": 2,
+      "explanation": "A Rússia tem mais de 17 milhões de km² e ocupa parte da Europa e da Ásia."
+    },
+    {
+      "category": "CAPITAIS",
+      "question": "Qual é a capital da França?",
+      "options": ["Lyon", "Paris", "Marselha", "Nice"],
+      "correct": 1,
+      "explanation": "Paris é a capital francesa e também a cidade mais visitada da Europa."
+    },
+    {
+      "category": "OCEANOS",
+      "question": "Qual é o maior oceano do mundo?",
+      "options": ["Atlântico", "Índico", "Pacífico", "Ártico"],
+      "correct": 2,
+      "explanation": "O Pacífico cobre cerca de um terço da superfície da Terra."
+    },
+    {
+      "category": "CONTINENTES",
+      "question": "Qual é o continente com mais países?",
+      "options": ["África", "Ásia", "Europa", "América"],
+      "correct": 0,
+      "explanation": "A África tem 54 países reconhecidos pela ONU, mais do que qualquer outro continente."
+    },
+    {
+      "category": "CAPITAIS",
+      "question": "Qual é a capital do Japão?",
+      "options": ["Quioto", "Osaka", "Seul", "Tóquio"],
+      "correct": 3,
+      "explanation": "Tóquio é a capital japonesa e uma das maiores metrópoles do mundo."
+    },
+    {
+      "category": "DESERTOS",
+      "question": "Qual é o maior deserto quente do mundo?",
+      "options": ["Gobi", "Saara", "Atacama", "Kalahari"],
+      "correct": 1,
+      "explanation": "O Saara fica no norte da África e é o maior deserto quente do planeta."
+    },
+    {
+      "category": "CAPITAIS",
+      "question": "Qual é a capital da Austrália?",
+      "options": ["Sydney", "Canberra", "Melbourne", "Perth"],
+      "correct": 1,
+      "explanation": "Canberra é a capital australiana. Sydney é a cidade mais famosa, mas não é a capital."
+    },
+    {
+      "category": "EUROPA",
+      "question": "Qual país europeu tem formato de bota?",
+      "options": ["Itália", "Grécia", "Espanha", "Portugal"],
+      "correct": 0,
+      "explanation": "A Itália tem um formato de bota que avança para o mar Mediterrâneo."
+    },
+    {
+      "category": "MONTANHAS",
+      "question": "Qual é a montanha mais alta do mundo?",
+      "options": ["Aconcágua", "K2", "Kilimanjaro", "Monte Everest"],
+      "correct": 3,
+      "explanation": "O Monte Everest, na fronteira entre Nepal e China, tem cerca de 8.849 metros."
+    },
+    {
+      "category": "LÍNGUA",
+      "question": "Qual é o país com a maior população de língua portuguesa?",
+      "options": ["Brasil", "Portugal", "Angola", "Moçambique"],
+      "correct": 0,
+      "explanation": "O Brasil tem a maior população entre os países que falam português."
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "geografia-brasil-facil",
+  "badge": "BRASIL",
+  "title": "Geografia do Brasil (fácil)",
+  "subtitle": "Perguntas fáceis para começar",
+  "questions": [
+    {
+      "category": "CAPITAL",
+      "question": "Qual é a capital do Brasil?",
+      "options": ["Rio de Janeiro", "São Paulo", "Brasília", "Salvador"],
+      "correct": 2,
+      "explanation": "Brasília é a capital desde 1960, quando foi inaugurada para substituir o Rio de Janeiro."
+    },
+    {
+      "category": "ESTADOS",
+      "question": "Qual é o maior estado do Brasil em área?",
+      "options": ["Pará", "Amazonas", "Minas Gerais", "Bahia"],
+      "correct": 1,
+      "explanation": "O Amazonas é o maior estado do país, e a maior parte dele fica na Floresta Amazônica."
+    },
+    {
+      "category": "RIOS",
+      "question": "Qual é o maior rio do Brasil?",
+      "options": ["São Francisco", "Paraná", "Amazonas", "Tocantins"],
+      "correct": 2,
+      "explanation": "O rio Amazonas é o mais volumoso do mundo e atravessa o Brasil de oeste a leste."
+    },
+    {
+      "category": "BIOMAS",
+      "question": "Qual bioma ocupa a maior parte da região Norte do Brasil?",
+      "options": ["Caatinga", "Amazônia", "Mata Atlântica", "Pampa"],
+      "correct": 1,
+      "explanation": "A Amazônia cobre quase toda a região Norte e é o maior bioma brasileiro."
+    },
+    {
+      "category": "CAPITAIS",
+      "question": "Qual é a capital do Maranhão?",
+      "options": ["Teresina", "São Luís", "Belém", "Fortaleza"],
+      "correct": 1,
+      "explanation": "São Luís é a capital do Maranhão, cidade conhecida pelo patrimônio histórico do Centro."
+    },
+    {
+      "category": "POPULAÇÃO",
+      "question": "Qual é a cidade mais populosa do Brasil?",
+      "options": ["São Paulo", "Rio de Janeiro", "Brasília", "Salvador"],
+      "correct": 0,
+      "explanation": "São Paulo é a maior cidade do país e também a maior da América do Sul."
+    },
+    {
+      "category": "ESTADOS",
+      "question": "Quantos estados tem o Brasil, sem contar o Distrito Federal?",
+      "options": ["24", "26", "27", "28"],
+      "correct": 1,
+      "explanation": "São 26 estados, mais o Distrito Federal, onde fica Brasília."
+    },
+    {
+      "category": "ESTADOS",
+      "question": "Qual é o menor estado do Brasil em área?",
+      "options": ["Alagoas", "Espírito Santo", "Sergipe", "Rio de Janeiro"],
+      "correct": 2,
+      "explanation": "Sergipe é o menor estado. O Distrito Federal é menor, mas não é um estado."
+    },
+    {
+      "category": "MONTANHAS",
+      "question": "Qual é a montanha mais alta do Brasil?",
+      "options": ["Pico da Bandeira", "Pico da Neblina", "Pico do Itambé", "Serra dos Órgãos"],
+      "correct": 1,
+      "explanation": "O Pico da Neblina fica no Amazonas e tem quase 3 mil metros de altitude."
+    },
+    {
+      "category": "MOEDA",
+      "question": "Qual é a moeda oficial do Brasil?",
+      "options": ["Peso", "Real", "Dólar", "Euro"],
+      "correct": 1,
+      "explanation": "A moeda do Brasil é o real, desde o Plano Real, de 1994."
+    }
+  ]
+}
