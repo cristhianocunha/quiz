@@ -1,0 +1,78 @@
+{
+  "id": "conhecimentos-gerais",
+  "badge": "CURIOSIDADES",
+  "title": "Conhecimentos Gerais",
+  "subtitle": "Curiosidades para testar o que você sabe",
+  "questions": [
+    {
+      "category": "CORPO HUMANO",
+      "question": "Quantos ossos tem um adulto?",
+      "options": ["196", "206", "216", "226"],
+      "correct": 1,
+      "explanation": "O corpo de um adulto tem 206 ossos. Bebês nascem com mais, e alguns se fundem ao longo do crescimento."
+    },
+    {
+      "category": "ASTRONOMIA",
+      "question": "Qual é o planeta mais próximo do Sol?",
+      "options": ["Vênus", "Terra", "Mercúrio", "Marte"],
+      "correct": 2,
+      "explanation": "Mercúrio é o menor planeta do Sistema Solar e o que orbita mais perto da estrela."
+    },
+    {
+      "category": "QUÍMICA",
+      "question": "Qual elemento químico é representado pelo símbolo O?",
+      "options": ["Ouro", "Oxigênio", "Ósmio", "Ozônio"],
+      "correct": 1,
+      "explanation": "O símbolo O é do oxigênio. O ouro usa Au, e o ósmio usa Os."
+    },
+    {
+      "category": "HISTÓRIA",
+      "question": "Em que ano o ser humano pisou na Lua pela primeira vez?",
+      "options": ["1957", "1961", "1969", "1972"],
+      "correct": 2,
+      "explanation": "Neil Armstrong e Buzz Aldrin pousaram na Lua em julho de 1969, na missão Apollo 11."
+    },
+    {
+      "category": "CORPO HUMANO",
+      "question": "Qual é o maior órgão do corpo humano?",
+      "options": ["Fígado", "Pele", "Intestino", "Coração"],
+      "correct": 1,
+      "explanation": "A pele cobre todo o corpo e pode ter cerca de 2 metros quadrados em um adulto."
+    },
+    {
+      "category": "GEOGRAFIA",
+      "question": "Quantos continentes são geralmente considerados?",
+      "options": ["7", "6", "5", "8"],
+      "correct": 0,
+      "explanation": "Os sete continentes são África, Antártida, Ásia, Austrália, Europa, América do Norte e América do Sul."
+    },
+    {
+      "category": "ANIMAIS",
+      "question": "Qual é o animal terrestre mais rápido do mundo?",
+      "options": ["Leão", "Guepardo", "Cavalo", "Gazela"],
+      "correct": 1,
+      "explanation": "O guepardo chega a cerca de 100 km/h em curtas distâncias e é o mais veloz entre os animais terrestres."
+    },
+    {
+      "category": "ARTES",
+      "question": "Quem pintou a Mona Lisa?",
+      "options": ["Michelangelo", "Rafael", "Leonardo da Vinci", "Donatello"],
+      "correct": 2,
+      "explanation": "Leonardo da Vinci pintou a Mona Lisa no início do século XVI, e o quadro está no Louvre, em Paris."
+    },
+    {
+      "category": "QUÍMICA",
+      "question": "Qual é a fórmula química da água?",
+      "options": ["CO2", "H2O", "NaCl", "O2"],
+      "correct": 1,
+      "explanation": "Cada molécula de água tem dois átomos de hidrogênio e um de oxigênio."
+    },
+    {
+      "category": "NATUREZA",
+      "question": "Quantas cores tradicionalmente aparecem no arco-íris?",
+      "options": ["5", "6", "8", "7"],
+      "correct": 3,
+      "explanation": "As cores tradicionais são vermelho, laranja, amarelo, verde, azul, anil e violeta."
+    }
+  ]
+}

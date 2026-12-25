@@ -12,7 +12,7 @@
   {
     "name": "Curiosidades",
     "icon": "✨",
-    "quizzes": ["paris", "roma", "rio-de-janeiro"]
+    "quizzes": ["paris", "roma", "rio-de-janeiro", "conhecimentos-gerais"]
   },
   {
     "name": "Cultura Pop",
